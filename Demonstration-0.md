@@ -17,12 +17,12 @@ Lets start up our first demonstration, Demonstration 0.
 
 1. Change directory into the Demonstration 0 directory  
   ```
-[me@demo emane-demo-examples]$ cd 0
+[me@host emane-tutorial]$ cd 0
 ```
 
 2. Take a look at the contents of the demonstration directory  
   ```
-[me@demo 2]$ ls
+[me@host 2]$ ls
 bypassmac.xml     gpsdlocationagent1.xml     platform1.xml
 bypassnem.xml     gpsdlocationagent2.xml     platform2.xml
 bypassphy.xml     Makefile                   routing1.conf
@@ -67,7 +67,7 @@ eventservice.xml  NO-node-routing
 
   Let's take a look at *platform1.xml*. 
   ```
-[me@demo 0]$ cat platform1.xml
+[me@host 0]$ cat platform1.xml
   ```
 
   ```xml
@@ -136,7 +136,7 @@ eventservice.xml  NO-node-routing
   If you were to compare *platform1.xml* with *platform2.xml* you would find they are virtually identical.
 
   ```
-[me@demo 0]$ diff platform1.xml platform2.xml 
+[me@host 0]$ diff platform1.xml platform2.xml 
   ```
   ```diff
 11c11
@@ -320,7 +320,7 @@ This activity could alternatively be titled *Let's develop an appreciation for n
 1. The first thing we need to do is to start the demonstration.  This will launch the two containers that are part of this demonstration but won't do much more since we have the following files present in the demonstration directory:
 
   ```
-[me@demo 0]$ ls -1 NO-* 
+[me@host 0]$ ls -1 NO-* 
 NO-host-emaneeventservice
 NO-node-emane
 NO-node-emaneeventd
@@ -332,7 +332,7 @@ NO-node-routing
   To start the demonstration use the *demo-start* script.
 
   ```
-[me@demo 0]$ sudo ./demo-start
+[me@host 0]$ sudo ./demo-start
 Creating bridge: emanenode0
 kernel.sched_rt_runtime_us = -1
 Starting lxc instance: node-1
@@ -342,7 +342,7 @@ Starting lxc instance: node-2
 2. Open up a terminal window and ssh into *node-1*. Then change to the */var/lib/emanenode* directory.
 
   ```
-[me@demo ~]$ ssh node-1
+[me@host ~]$ ssh node-1
 [me@node-1 ~]$ 
 ```
 
@@ -351,7 +351,7 @@ Starting lxc instance: node-2
 3. Open another terminal window and do the same for *node-2*.
 
   ```
-[me@demo ~]$ ssh node-2
+[me@host ~]$ ssh node-2
 [me@node-2 ~]$ cd /var/lib/emanenode
 [me@node-2 emanenode]$ 
 ```
@@ -476,7 +476,7 @@ lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
 10. Back in your host shell window, start up the simple OLSR topology viewer
 
   ```
-[me@demo 0]$ ../scripts/olsrlinkview.py &
+[me@host 0]$ ../scripts/olsrlinkview.py &
 ```
 
   [[images/demonstration0-linkview1.png]]
@@ -517,7 +517,7 @@ lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
 12. Start up the Event Service on the host
 
   ```
-[me@demo 0]$ emaneeventservice eventservice.xml -l 3
+[me@host 0]$ emaneeventservice eventservice.xml -l 3
 ```
 
   Now you should see position information on the viewer.  The viewer does not position nodes based on geolocation but you are free to drag the nodes about the canvas.
@@ -525,11 +525,11 @@ lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
   Type *Ctrl-c* to stop *emaneeventservice*.  If you started *emaneeventservice* in the background you can use *kill* or *killall* to stop it.
 
   ```
-[me@demo 0]$ killall -QUIT emaneeventservice
+[me@host 0]$ killall -QUIT emaneeventservice
 ```
 
 13. Once you have had your fill of fun, stop the demonstration with *demo-stop*.
 
   ```
-[me@demo 0]$ sudo ./demo-stop
+[me@host 0]$ sudo ./demo-stop
 ```
