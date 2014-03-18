@@ -46,7 +46,7 @@ The *democtl-host* script will launch a number of LXC containers using *lxs-exec
 |*mgen*|Run *mgen* and use as the configuration input file. |
 |*mgen\<NODEID\>* |Run *mgen* and use as the configuration input file. Ignore *mgen* input file, if present.|
 |*routing.conf* |Run *olsrd* and use as the configuration input file. |
-|*routing.conf\<NODEID\>*|Run *olsrd* and use as the configuration input file. Ignore *routing.conf* file, if present.|
+|*routing\<NODEID\>.conf*|Run *olsrd* and use as the configuration input file. Ignore *routing.conf* file, if present.|
 |*node-prestart*|Run this script prior to starting any other applications.|
 |*node-prestart\<NODEID\>*|Run this script prior to starting any other applications. Ignore *node-prestart*, if present.|
 |*node-preapplication*|Run this script after starting all EMANE components but before starting any other applications.|
