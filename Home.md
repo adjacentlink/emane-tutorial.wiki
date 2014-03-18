@@ -1,4 +1,4 @@
-The *emane-demo-examples* project is a set of emulation configuration and scenarios that are used to introduce the capabilities of the [EMANE](https://github.com/adjacentlink/emane) emulator. This project provides a simple experiment test flow using [LXC Containers](https://linuxcontainers.org) to create a set of *test nodes* that run emulator instances along with other applications and services typically used in the MANET world.
+The *emane-tutorial* is a guided walk through deploying a series of emulation configurations and scenarios using the [EMANE](https://github.com/adjacentlink/emane) emulator. Each demonstration in this tutorial is designed to highlight specific capabilities of the emulator. The tutorial provides a simple experiment test flow using [LXC Containers](https://linuxcontainers.org) to create a set of *test nodes* that run emulator instances along with other applications and services typically used in the MANET world.
 
 In order to run the demonstration examples you will need the following applications installed:
 * [gpsd, gpsd-clients](http://www.catb.org/gpsd)
@@ -16,7 +16,7 @@ In order to run the demonstration examples you will need the following applicati
 
 ##<a name='Demonstration Examples'></a> Demonstration Examples
 
-Within this project, each demonstration example is contained in its own numeric directory.  There are a total of 9 demonstrations. Follow the numeric demonstration links for a detailed guide to each one.
+Within this tutorial, each demonstration example is contained in its own numeric directory.  There are a total of 9 demonstrations. Follow the numeric demonstration links for a detailed guide to each one.
 
 | Demo | Containers | Models |Transport|Description |
 |------|------------|--------|---------|------------|
@@ -164,8 +164,8 @@ When the demonstration is stopped using *./demo-stop*, all the containers are de
 
 The following are common misconceptions new EMANE users often have.
 
-1. **Do we need to use the *emane-demo-examples* experiment test flow?**  
-No. This project serves as a simple mechanism to allow individuals to get introduced to EMANE. We use a variety of testbed control systems, some open source and some proprietary, when deploying EMANE for large scale distributed emulations. In addition to being overkill for this project, they tend to add a level of complexity that quickly distracts from this project's goal: *Demonstrate how EMANE works*.
+1. **Do we need to use the *emane-tutorial* experiment test flow?**  
+No. The experiment test flow used in this tutorial serves as a simple mechanism to allow individuals to get introduced to EMANE. We use a variety of testbed control systems, some open source and some proprietary, when deploying EMANE for large scale distributed emulations. In addition to being overkill for this project, they tend to add a level of complexity that quickly distracts from this project's goal: *Demonstrate how EMANE works*.
 2. **EMANE requires LXC Containers.**  
 No. In fact EMANE does not require any form of virtualization. See the [EMANE FAQ](https://github.com/adjacentlink/emane/wiki/FAQ#Does%20EMANE%20require%20virtualization) for more information on this topic.
 3. **I should be able to run any number of emulator instances on a given piece of hardware, whether it be natively, using LXC containers or using virtualization.**  
