@@ -533,3 +533,46 @@ lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
   ```
 [me@host 0]$ sudo ./demo-stop
 ```
+
+### Activity 3 - Let's do it again using the tutorial test flow
+
+Let's try the same things again but this time we'll let the tutorial test flow do the heavy lifting.
+
+1. Remove all the *N0-* prefixed files from the demonstration directory.
+
+  ```
+[me@host 0]$ rm NO-* -f
+```
+
+2. Start the demonstration with *demo-start*.
+
+  ```
+[me@host 0]$ sudo ./demo-start
+```
+
+3. Take a look at the processes running on one of the test nodes.
+
+  ```
+[me@host 0]$ ssh node-1
+[me@node-1 ~]$ ps ax
+  PID TTY      STAT   TIME COMMAND
+    1 ?        S+     0:00 /usr/libexec/lxc/lxc-init -- ../scripts/demo-init -s Tue
+   12 ?        Ss     0:00 /usr/sbin/sshd -o PidFile=persist/1/var/run/ssh.pid
+   14 ?        Ssl    0:00 emanetransportd -r -d transportdaemon1.xml -l 3 -f persi
+   26 ?        Ssl    0:00 emane platform1.xml -r -d -l 3 -f persist/1/var/log/eman
+   37 pts/0    Ssl+   0:00 emaneeventd -r -d eventdaemon1.xml -l 3 -f persist/1/var
+   46 ?        S<s    0:00 gpsd -P persist/1/var/run/gpsd.pid -G -n -b /dev/pts/0
+   52 ?        Ss     0:00 olsrd -f routing1.conf
+   53 ?        Ss     0:00 sshd: sgalgano [priv]
+   56 ?        R      0:00 sshd: sgalgano@pts/1
+   57 pts/1    Ss     0:00 -bash
+   87 pts/1    R+     0:00 ps ax
+```
+
+  That was much easier.  If you still have the topology viewer running you should see a two node network and positions displayed for both nodes.  The tutorial test flow waits 30 seconds before starting the *emaneeventservice*, *mgen*, and/or *iperf*. So in this case you won't see positions for 30 seconds.
+
+4. Once you are finished, stop the demonstration with *demo-stop*.
+
+  ```
+[me@host 0]$ sudo ./demo-stop
+```
