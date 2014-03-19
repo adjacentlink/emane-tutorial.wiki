@@ -1,8 +1,14 @@
 ## Purpose
 
-This demonstration consists of a series of activities used to introduce the EMANE Shell, RF Pipe Radio Model and general concepts about the emulator physical layer.
+This demonstration consists of a series of activities used to introduce the Emulation Event Log Generator, the EMANE Shell, and general physical layer concepts.
 
 ## Background
+
+Background information for this demonstration includes:
+
+ * [Emulator Physical Layer](https://github.com/adjacentlink/emane/wiki/Physical-Layer-Model)
+ * [Emulation Event Log Generator](https://github.com/adjacentlink/emane/wiki/EEL-Generator)
+ * [EMANE Shell](https://github.com/adjacentlink/emane/wiki/EMANE-Shell)
 
 ## Activity 1 - Emulation Events
 
@@ -128,7 +134,7 @@ Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 6. Try to ping *radio-10*
 
   ```
-[me@node-1 ~]$ rping radio-10 -c 5
+[me@node-1 ~]$ ping radio-10 -c 5
 PING radio-10 (10.100.0.10) 56(84) bytes of data.
 From radio-1 (10.100.0.1) icmp_seq=1 Destination Host Unreachable
 From radio-1 (10.100.0.1) icmp_seq=2 Destination Host Unreachable
@@ -269,7 +275,7 @@ This activity will introduce the Emulation Event Log (*EEL*) Event Generator and
 
   [[images/demonstration1-linkview1.png]]
 
-3. Using the *emaneevent-dump* script, listen in on the events being sent the NEMs
+3. Using the *emaneevent-dump* script, listen in on the events being sent to the NEMs
 
   ```
 [me@host ~]$ emaneevent-dump -i emanenode0
@@ -384,5 +390,112 @@ This activity will introduce the Emulation Event Log (*EEL*) Event Generator and
 
 6. Let's leave the demonstration running. We will pick up here during the next activity.
 
+## Activity 3 - Welcome back 10!
 
+When last we left off, NEM 10 was isolated and our network was fragmented in two. So far we have seen how to use the *emaneevent-pathloss* script and the *emaneeventservice* to send events into the emulation. This activity will show you how you can write your own python scripts to do the same.
 
+1. Just for effect, open a terminal, ssh to *node-1* and start a ping to *radio-7* and leave it running.
+
+   ```
+[me@host ~]$ ssh node-1
+[me@node-1 ~]$ ping radio-7
+PING radio-7 (10.100.0.7) 56(84) bytes of data.
+From radio-1 (10.100.0.1) icmp_seq=1 Destination Host Unreachable
+From radio-1 (10.100.0.1) icmp_seq=2 Destination Host Unreachable
+From radio-1 (10.100.0.1) icmp_seq=3 Destination Host Unreachable
+From radio-1 (10.100.0.1) icmp_seq=4 Destination Host Unreachable
+From radio-1 (10.100.0.1) icmp_seq=5 Destination Host Unreachable
+From radio-1 (10.100.0.1) icmp_seq=6 Destination Host Unreachable
+From radio-1 (10.100.0.1) icmp_seq=7 Destination Host Unreachable
+From radio-1 (10.100.0.1) icmp_seq=8 Destination Host Unreachable
+<<<..continuous - truncated for tutorial...>>>
+```
+
+2. Verify that NEM 10 has not received any pathloss events using *emanesh*
+
+  ```
+[meo@host ~]$ emanesh node-10 get table '*' phy  EventReceptionTable
+nem 10  phy EventReceptionTable
+| Event | Total Rx |
+| 100   | 900      |
+```
+
+  Event Id 100 is a location event.
+
+  | Event Id | Event Type |
+  |----------|------------|
+  | 100      | Location   |
+  | 101      | Pathloss   |
+  | 102      | Antenna Profile |
+  | 103      | Comm Effect|
+
+  So NEM 10 has only seen location events.
+
+3. Let's bridge the network by running the *bridge_with10.py* script in the demonstration directory
+
+  ```
+[me@host 1]$ ./bridge_with10.py
+```
+
+  Take a look at your topology view.  You should see the network bridged after a few seconds.
+
+  [[images/demonstration1-linkview2.png]]
+
+  Take a look at *bridge_with10.py*, there is not much to it.
+
+  ```Python
+#!/usr/bin/env python
+from emanesh.events import EventService
+from emanesh.events import PathlossEvent
+#
+# create the event service
+service = EventService(('224.1.2.8',45703,'emanenode0'))
+#
+# create an event setting the pathloss between 1 & 10
+event = PathlossEvent()
+event.append(1,forward=90)
+event.append(10,forward=90)
+#
+# publish the event
+service.publish(1,event)
+service.publish(10,event)
+#
+# create an event setting the pathloss between 9 & 10
+event = PathlossEvent()
+event.append(9,forward=90)
+event.append(10,forward=90)
+#
+# publish the event
+service.publish(9,event)
+service.publish(10,event) 
+```
+
+4. Node 10 still does not know where he is.  Use the *position_10.py* script to send his location.
+
+  ```xml
+[me@host 1]$ ./position_10.py
+```
+
+  You should now see position information for 10 on the topology viewer. The *position_10.py* script is even simpler than *bridge_with10.py*.
+
+  ```Python
+#!/usr/bin/env python
+from emanesh.events import EventService
+from emanesh.events import LocationEvent
+#
+# create the event service
+service = EventService(('224.1.2.8',45703,'emanenode0'))
+#
+# create an event setting 10's position
+event = LocationEvent()
+event.append(10,latitude=40.031290,longitude=-74.523095,altitude=3.000000)
+#
+# publish the event
+service.publish(0,event)
+```
+
+5. Once you are finished, stop the demonstration with *demo-stop*.
+
+  ```
+[me@host 1]$ sudo ./demo-stop
+```
