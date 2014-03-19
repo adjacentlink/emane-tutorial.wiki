@@ -1,4 +1,4 @@
-The *emane-tutorial* is a guided walk through deploying a series of emulation configurations and scenarios using the [EMANE](https://github.com/adjacentlink/emane) emulator. Each demonstration in this tutorial is designed to highlight specific capabilities of the emulator. The tutorial provides a simple test flow using [LXC Containers](https://linuxcontainers.org) to create a set of *test nodes* that run emulator instances along with other applications and services typically used in the MANET world.
+The *emane-tutorial* is a guided walk through deploying a series of emulation configurations and scenarios using the [EMANE](https://github.com/adjacentlink/emane/wiki) emulator. Each demonstration in this tutorial is designed to highlight specific capabilities of the emulator. The tutorial provides a simple test flow using [LXC Containers](https://linuxcontainers.org) to create a set of *test nodes* that run emulator instances along with other applications and services typically used in the MANET world.
 
 In order to run the demonstration examples you will need the following applications installed:
 * [gpsd, gpsd-clients](http://www.catb.org/gpsd)
@@ -8,27 +8,26 @@ In order to run the demonstration examples you will need the following applicati
 * pynodestatviz
 
 ## Contents
- - [Demonstration Examples](#Demonstration Examples)
+ - [Demonstrations](#Demonstrations)
  - [Tutorial Test Flow](#Tutorial Test Flow)
  - [Running a Demonstration](#Running a Demonstration)
  - [LXC Test Node Topology](#LXC Test Node Topology)
  - [Common Misconceptions](#Common Misconceptions)
 
-##<a name='Demonstration Examples'></a> Demonstration Examples
+##<a name='Demonstrations'></a> Demonstrations
 
-Within this tutorial, each demonstration example is contained in its own numeric directory.  There are a total of 9 demonstrations. Follow the numeric demonstration links for a detailed guide to each one.
+Within this tutorial, each demonstration example is contained in its own numeric directory.  There are a total of 8 demonstrations. Follow the numeric demonstration links for a detailed guide to each one.
 
 | Demo | Containers | Models |Transport|Description |
 |------|------------|--------|---------|------------|
-|0 | 2 | Bypass | [Virtual]() | Introduction to emulator subsystems and applications|
-|1 | 10| [RF Pipe](https://github.com/adjacentlink/emane/wiki/RF-Pipe-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | Introduction to the RF Pipe Radio Model and Emulator Physical Layer|
-|2 | 10| [RF Pipe](https://github.com/adjacentlink/emane/wiki/RF-Pipe-Model) | [Raw](https://github.com/adjacentlink/emane/wiki/Raw-Transport) | How to setup black-box emulation|
-|3 | 7 | [RF Pipe](https://github.com/adjacentlink/emane/wiki/RF-Pipe-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | How to use the RF Pipe Radio Model as a surrogate for other radio models|
-|4 | 10| [IEEE 802.11abg](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | Introduction to the IEEE 802.11abg Radio Model|
-|5 | 4 | [IEEE 802.11abg](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | How to use flow control between the emulator and application domains |
-|6 | 4 | [IEEE 802.11abg](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model), [RF Pipe](https://github.com/adjacentlink/emane/wiki/RF-Pipe-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | Understanding emulator spectrum monitoring and noise processing|
-|7 | 4 | [RF Pipe](https://github.com/adjacentlink/emane/wiki/RF-Pipe-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | How to using physical layer Antenna Profiles|
-|8 | 10 | [Comm Effect](https://github.com/adjacentlink/emane/wiki/Comm-Effect-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | Introduction to the Comm Effect Utility Model|
+|[[0|Demonstration 0]] | 2 | Bypass | [Virtual]() | Introduction to emulator subsystems and applications|
+|[[1|Demonstration 1]] | 10| [RF Pipe](https://github.com/adjacentlink/emane/wiki/RF-Pipe-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | Introduction to event generation, the EMANE Shell and general physical layer concepts|
+|2 | 7 | [RF Pipe](https://github.com/adjacentlink/emane/wiki/RF-Pipe-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | Introduction to the RF Pipe radio model|
+|3 | 10| [IEEE 802.11abg](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | Introduction to the IEEE 802.11abg radio model|
+|4 | 4 | [IEEE 802.11abg](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | How to use flow control between the emulator and application domains |
+|5 | 4 | [IEEE 802.11abg](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model), [RF Pipe](https://github.com/adjacentlink/emane/wiki/RF-Pipe-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | Understanding emulator spectrum monitoring and noise processing|
+|6 | 4 | [RF Pipe](https://github.com/adjacentlink/emane/wiki/RF-Pipe-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | How to use physical layer antenna profiles|
+|7 | 10 | [Comm Effect](https://github.com/adjacentlink/emane/wiki/Comm-Effect-Model) | [Raw](https://github.com/adjacentlink/emane/wiki/Raw-Transport) | Introduction to the Comm Effect utility model and black-box testing|
 
 ##<a name='Tutorial Test Flow'></a> Tutorial Test Flow
 
