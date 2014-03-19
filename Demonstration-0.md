@@ -4,7 +4,7 @@ The purpose of this demonstration is to provide an introduction to the three maj
 ## Background
 The EMANE emulator consists of three major subsystems:
 
-* [Emulation Processong](https://github.com/adjacentlink/emane/wiki/Introduction#emulation-processing)
+* [Emulation Processing](https://github.com/adjacentlink/emane/wiki/Introduction#emulation-processing)
 * [Application/Emulation Transport Boundary Processing](https://github.com/adjacentlink/emane/wiki/Introduction#applicationemulation-transport-boundary-processing)
 * [Event Processing](https://github.com/adjacentlink/emane/wiki/Introduction#event-processing)
 
