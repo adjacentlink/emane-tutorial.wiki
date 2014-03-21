@@ -143,7 +143,7 @@ This activity will introduce the RF Pipe radio model and show how to configure t
 </platform>
 ```
 
-  The first things you probably noticed is that all of the NEMs in this demonstration will be instantiated by a single emulator instance. Depending on your scenario and radio model resource requirements, there may be performance issues when running multiple NEMs per emulator instance.  In this case, we'll be fine.
+  The first thing you probably noticed is that all of the NEMs in this demonstration will be instantiated by a single emulator instance. Depending on your scenario and radio model resource requirements, there may be performance issues when running multiple NEMs per emulator instance.  In this case, we'll be fine.
 
   This demonstration creates 3 RF Pipe networks at difference frequencies:
 
@@ -238,9 +238,9 @@ This activity will introduce the RF Pipe radio model and show how to configure t
 
   [[images/demonstration2-linkview1.png]]
 
-5. Lets see what *emanesh* can tell use about the running emulation. We can use the *show* command to see which NEMs are running in the emulator instance and *get config* to see the running configuration.
+5. Lets see what *emanesh* can tell us about the running emulation. We can use the *show* command to see which NEMs are running in the emulator instance and *get config* to see the running configuration.
 
-  In this demonstration the emulator instance is running on the host so we can connect to the EMANE Shell via *locahost*.
+  In this demonstration, the emulator instance is running on the host so we can connect to the EMANE Shell via *locahost*.
 
   ```
 [me@host ~]$ emanesh localhost
@@ -285,7 +285,7 @@ nem 9   phy  frequency = 2100000000
 nem 9   phy  frequencyofinterest = 2100000000
 ```
 
-  All *get* commands are similar, if you do not specify a name it will retrieve everything. You should also try hitting the *Tab* key. The shell does a smart auto-complete of all statistic, statistic table, and configuration parameter names, as well as, NEM Ids present and their layers.  If you do a *get* or a *set* on different model layers at the same time using *all*, the auto-complete will only show you the union of the item types you are requesting.
+  All *get* commands are similar, if you do not specify a name it will retrieve everything. You should also try hitting the *Tab* key. The shell does a smart auto-complete of all statistic, statistic table, and configuration parameter names, as well as NEM Ids present and their layers.  If you do a *get* or a *set* on different model layers at the same time using *all*, the auto-complete will only show you the union of the item types you are requesting.
 
   ```
 [emanesh (localhost:47000)] ## get config 1 all 
@@ -317,7 +317,7 @@ nem 1   phy  timesyncthreshold = 10000
 nem 1   phy  txpower = 0.0
 ```
 
-5. Open a terminal and ssh to *node-1* and let's do a little pinging
+6. Open a terminal and ssh to *node-1* and let's do a little pinging.
 
   ```
 [me@host 2]$ ssh node-1
@@ -365,7 +365,7 @@ PING 10.101.0.9 (10.101.0.9) 56(84) bytes of data.
 rtt min/avg/max/mdev = 458.559/534.615/729.210/102.259 ms
 ```
 
-  Each leg of the SatComm link adds a 100msec delay.  Since we are pinging it will add 200msec to the RTT.
+  Each leg of the SatComm link adds a 100msec delay.  Since we are pinging, it will add 200msec to the RTT.
 
 7. Now lets say we want to increase the delay for all packets transmitted from NEM 8 to 200msec.  We have two options. We can change the XML and restart the emulation or we can use *emanesh* to change the running configuration of NEM 8.
 
@@ -418,7 +418,7 @@ This activity will show how *emanesh* is aware of NEM component plugin informati
 
   The *library* attribute tells you the name of the radio model plugin: *rfpipemaclayer*. 
 
-2. Using the *emaneinfo* application we can generate an XML manifest detailing the configuration parameters, statistics, and statistic tables a plugin makes available.
+2. Using the *emaneinfo* application, we can generate an XML manifest detailing the configuration parameters, statistics, and statistic tables a plugin makes available.
 
   Give it a try.  The resulting document is too big to be useful here.
 
