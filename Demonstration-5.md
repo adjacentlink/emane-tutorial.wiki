@@ -157,7 +157,7 @@ This activity will create a two node IEEE 802.11abg network (NEM 1 and NEM 2) an
 5. Let's start the demonstration and see what happens
 
   ```
- [me@host 4]$ sudo ./demo-start
+ [me@host 5]$ sudo ./demo-start
 ```
   It will take 30 seconds for the demonstration to start.
 
