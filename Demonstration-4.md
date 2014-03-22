@@ -1,6 +1,6 @@
 ## Purpose
 
-This demonstration will use the IEEE 802.11abg radio model and the Virtual Transport to demonstrate using flow control between a radio model and the transport boundary as a mechanism to convey network bandwidth availability via application socket buffer backup. 
+This demonstration will use the IEEE 802.11abg radio model and the Virtual Transport to demonstrate flow control between a radio model and the transport boundary as a mechanism to convey network bandwidth availability via application socket buffer backup. 
 
 ## Background
 
@@ -8,6 +8,7 @@ Background information for this demonstration includes:
 
  * [IEEE 802.11abg Radio Model](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model)
  * [Virtual Transport](https://github.com/adjacentlink/emane/wiki/Virtual-Transport)
+ * [Flow Control](https://github.com/adjacentlink/emane/wiki/Flow-Control)
 
 ## Activity 1 - Flow control in action 
 
@@ -85,12 +86,12 @@ This activity will create two IEEE 802.11abg networks. Each network will be sepa
 </platform>
 ```
 
-  To enable flow control you must set configuration in both the radio model and the transport boundary. The configuration parameters are the same for both the IEEE 802.11abg radio model and the RF Pipe radio model.
+  To enable flow control, you must set configuration in both the radio model and the transport boundary. The configuration parameters are the same for both the IEEE 802.11abg radio model and the RF Pipe radio model.
 
     1. [*flowcontroltokens*](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model#flowcontroltokens)
     2. [*flowcontrolenable*](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model#flowcontrolenable)
 
-  For the Virtual Transport there is only one configuration parameter.
+  For the Virtual Transport, there is only one configuration parameter.
 
     1. [*flowcontrolenable*](https://github.com/adjacentlink/emane/wiki/Virtual-Transport#flowcontrolenable)
 
@@ -114,7 +115,7 @@ iperf -u -c 10.100.0.2 -b 4M -l 1024 -w 1024 -t 10 -i 2
 iperf -u -c 10.100.0.4 -b 4M -l 1024 -w 1024 -t 10 -i 2
 ```
 
-  From *ieee80211abgmac.xml* we can see the [*unicastrate*](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model#unicastrate) is set to 1, which is 1Mbps.
+  From *ieee80211abgmac.xml*, we can see the [*unicastrate*](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model#unicastrate) is set to 1, which is 1Mbps.
 
   ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -134,7 +135,7 @@ iperf -u -c 10.100.0.4 -b 4M -l 1024 -w 1024 -t 10 -i 2
 </mac>
 ```
 
-  We are going to offer a load 4Mbps using 1024 byte packets for 10 seconds to a network with an instantaneous burst rate of 1Mbps. *Sounds like fun.*
+  We are going to offer a load of 4Mbps using 1024 byte packets for 10 seconds to a network with an instantaneous burst rate of 1Mbps. *Sounds like fun.*
 
 3. Let' start the demonstration and then we'll figure out exactly what we are seeing
 
@@ -144,7 +145,7 @@ iperf -u -c 10.100.0.4 -b 4M -l 1024 -w 1024 -t 10 -i 2
 
   It will take 30 seconds for the demonstration to start.
 
-4. **Spoiler Alert** After a few seconds a series of tailed *iperf* log files will be displayed.
+4. **Spoiler Alert** After a few seconds, a series of tailed *iperf* log files will be displayed.
 
   Here is what you'll see after the entire demonstration has run its course.
 
@@ -294,7 +295,7 @@ ifconfig emane0 txqueuelen 8192
 
   It will take 30 seconds for the demonstration to start.
 
-3. **Spoiler Alert** After a few seconds a series of tailed *iperf* log files will be displayed.
+3. **Spoiler Alert** After a few seconds, a series of tailed *iperf* log files will be displayed.
 
   Here is what you'll see after the entire demonstration has run its course.
 
@@ -414,7 +415,7 @@ emane0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 
   From a brief look at the tuntap code, it appears *txqueuelen* is treated as a packet queue size and is divided by 8 (number of queues) to come up with the actual packet queue size to enforce.
 
-  In the previous activity *txqueuelen* was set to 8192, resulting in a device packet queue size of 1024.  In order to use EMANE flow control we had to set *txqueuelen* large enough for it not to overflow before the application socket queues blocked.
+  In the previous activity, *txqueuelen* was set to 8192, resulting in a device packet queue size of 1024.  In order to use EMANE flow control we had to set *txqueuelen* large enough for it not to overflow before the application socket queues blocked.
 
   This one threw us for a loop when we first encountered it.
 
