@@ -20,7 +20,7 @@ This activity will create a two node IEEE 802.11abg network (NEM 1 and NEM 2) an
 [me@host emane-tutorial]$ cd 5
 ```
 
-2. Let's a look at the *scenario.eel* file to see the pathloss between node pairs.
+2. Let's take a look at the *scenario.eel* file to see the pathloss between node pairs.
 
   ```
 0.0  nem:1 pathloss nem:2,50 nem:3,44 nem:4,45 
@@ -62,15 +62,15 @@ This activity will create a two node IEEE 802.11abg network (NEM 1 and NEM 2) an
   *node-1* *mgen* flows:
 
   ```
-1.0 ON 1 UDP SRC 5001 DST 10.100.0.2/5001 PERIODIC [10 128]
+1.0 ON 1 UDP SRC 5001 DST 10.100.0.2/5001 PERIODIC [10 64]
 20.0 OFF 1
 30.0 ON 2 UDP SRC 5001 DST 10.100.0.2/5001 PERIODIC [10 1024]
 50.0 OFF 2
-60.0  ON 3 UDP SRC 5001 DST 10.100.0.2/5001 PERIODIC [10 128]
+60.0  ON 3 UDP SRC 5001 DST 10.100.0.2/5001 PERIODIC [10 64]
 80.0 OFF 3
 90.0 ON 4 UDP SRC 5001 DST 10.100.0.2/5001 PERIODIC [10 1024]
 110.0 OFF 4
-120.0 ON 5 UDP SRC 5001 DST 10.100.0.2/5001 PERIODIC [10 128]
+120.0 ON 5 UDP SRC 5001 DST 10.100.0.2/5001 PERIODIC [10 64]
 140.0 OFF 5
 150.0 ON 6 UDP SRC 5001 DST 10.100.0.2/5001 PERIODIC [10 1024]
 170.0 OFF 6
@@ -99,25 +99,25 @@ This activity will create a two node IEEE 802.11abg network (NEM 1 and NEM 2) an
 
   These flows create six stages for this demonstration.
 
-    1. NEM 1 sends 10.24Kbps (128 byte packet x 10 per second) to NEM 2
+    1. NEM 1 sends 640bps (64 byte packet x 10 per second) to NEM 2
 
     2. NEM 1 sends 81.92Kbps (1024 byte packet x 10 per second) to NEM 2
 
-    3. NEM 1 sends 10.24Kbps (128 byte packet x 10 per second) to NEM 2  
+    3. NEM 1 sends 640bps (64 byte packet x 10 per second) to NEM 2  
        NEM 3 sends 1.23Mbps (1024 byte packet x 150 per second) to NEM 4
 
     4. NEM 1 sends 81.92Kbps (1024 byte packet x 10 per second) to NEM 2  
        NEM 3 sends 1.23Mbps (1024 byte packet x 150 per second) to NEM 4 
 
-    5. NEM 1 sends 10.24Kbps (128 byte packet x 10 per second) to NEM 2  
+    5. NEM 1 sends 640bps (64 byte packet x 10 per second) to NEM 2  
        NEM 4 sends 1.23Mbps (1024 byte packet x 150 per second) to NEM 3
 
     6. NEM 1 sends 81.92Kbps (1024 byte packet x 10 per second) to NEM 2  
        NEM 4 sends 1.23Mbps (1024 byte packet x 150 per second) to NEM 3
 
-4. Based on the flows let's compute the expected SINR at 2  for each of the stages.
+4. Based on the flows, let's compute the expected SINR at NEM 2 for each of the stages.
 
-   1. NEM 1 is sending 128 byte packets. There are no interference sources for this stage. The noise floor will be equal to the receiver sensitivity.  
+   1. NEM 1 is sending 64 byte packets. There are no interference sources for this stage. The noise floor will be equal to the receiver sensitivity.  
 
       *rxSensitivity = −174 + noiseFigure + 10log(bandWidth)*
 
@@ -125,7 +125,7 @@ This activity will create a two node IEEE 802.11abg network (NEM 1 and NEM 2) an
 
       *SINR = rxPower  - rxSensitivity*
 
-      *SINR = -50 - -97*
+      *SINR = -50 - (-97)*
 
       *SINR = 47*
 
@@ -133,9 +133,9 @@ This activity will create a two node IEEE 802.11abg network (NEM 1 and NEM 2) an
 
     *SINR = 47*
 
-  3. NEM 1 is sending 128 byte packets. NEM 3 transmissions will be interfering with NEM 1 transmissions.
+  3. NEM 1 is sending 64 byte packets. NEM 3 transmissions will be interfering with NEM 1 transmissions.
 
-     *SINR = -50 - -44*
+     *SINR = -50 - (-44)*
      
      *SINR = -6*
 
@@ -143,9 +143,9 @@ This activity will create a two node IEEE 802.11abg network (NEM 1 and NEM 2) an
 
      *SINR = -6*
 
-  5. NEM 1 is sending 128 byte packets. NEM 4 transmissions will be interfering with NEM 1 transmissions.
+  5. NEM 1 is sending 64 byte packets. NEM 4 transmissions will be interfering with NEM 1 transmissions.
 
-     *SINR = -50 - -45*
+     *SINR = -50 - (-45)*
      
      *SINR = -5*
      
@@ -154,14 +154,14 @@ This activity will create a two node IEEE 802.11abg network (NEM 1 and NEM 2) an
      *SINR = -5*
 
 
-3. Let's start the demonstration and see what happens
+5. Let's start the demonstration and see what happens
 
   ```
  [me@host 4]$ sudo ./demo-start
 ```
   It will take 30 seconds for the demonstration to start.
 
-4. While the demonstration is running you will be monitoring *node-1*'s *UnicastPacketAcceptTable0* and *node-2*'s *NeighborStatusTable*, *UnicastPacketAcceptTable0* and *UnicastPacketDropTable0* tables.  This happens automatically via the *host-poststart* script.
+6. While the demonstration is running you will be monitoring *node-1*'s *UnicastPacketAcceptTable0* and *node-2*'s *NeighborStatusTable*, *UnicastPacketAcceptTable0* and *UnicastPacketDropTable0* tables.  This happens automatically via the *host-poststart* script.
 
    ```
 nem 1   mac UnicastPacketAcceptTable0
@@ -186,18 +186,18 @@ nem 2   mac UnicastPacketDropTable0
    NEM 1 sends 10.24Kbps to NEM 2
 ```
 
-5. Packet completion rates will be calculated at the conclusion of the final stage.
+7. Packet completion rates will be calculated at the conclusion of the final stage.
 
   ```
 Stage   1      2      3      4      5      6     
 -----   ------ ------ ------ ------ ------ ------
-Tx 1    191    201    201    201    201    201   
-Rx 2    191    201    108    3      180    85    
+Tx 1    190    201    201    201    201    201   
+Rx 2    190    201    135    4      191    83    
 -----   ------ ------ ------ ------ ------ ------
-Comp%   100.00 100.00 53.73  1.49   89.55  42.29 
+Comp%   100.00 100.00 67.16  1.99   95.02  41.29 
 ```
 
-6. Let's see if they match what we expected.  Using the SINR we can lookup the [Packet Completion Rate](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model#packet-completion-rate) (*PCR*) values for the IEEE 802.11abg radio model.
+8. Let's see if they match what we expected.  Using the SINR, we can lookup the [Packet Completion Rate](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model#packet-completion-rate) (*PCR*) values for the IEEE 802.11abg radio model.
 
   We can find the *unicastrate* and the *mode* from *ieee80211abgmac.xml* .
 
@@ -228,11 +228,11 @@ Comp%   100.00 100.00 53.73  1.49   89.55  42.29
 
   | Stage | Packet Size | Calculated SINR | Lookup POR | Adjusted POR |
   |-------|-------------|-----------------|------------|--------------|
-  | 1     | 128         | 47              |  100%      |    100%      |
+  | 1     | 64          | 47              |  100%      |    100%      |
   | 2     | 1024        | 47              |  100%      |    100%      |
-  | 3     | 128         | -6              |  63.5%     |    63.5%     |
+  | 3     | 64          | -6              |  63.5%     |    63.5%     |
   | 4     | 1024        | -6              |  63.5%     | .635^(1024/128) * 100 = 2.6%|
-  | 5     | 128         | -5              |  90.7%     |    90.7%     |
+  | 5     | 64          | -5              |  90.7%     |    90.7%     |
   | 6     | 1024        | -5              |  90.7%     |  .907^(1024/128) * 100 = 45.8%|
 
 
