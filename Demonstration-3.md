@@ -10,9 +10,9 @@ Background information for this demonstration includes:
  * [IEEE 802.11abg Radio Model](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model)
  * [EMANE Shell](https://github.com/adjacentlink/emane/wiki/EMANE-Shell)
 
-## Activity 1 - Examining an IEEE 802.11 abg emulation
+## Activity 1 - Examining an IEEE 802.11abg emulation
 
-This activity will introduce the IEEE 802.11 abg radio model and show how use available statistic tables to gain insight into network performance
+This activity will introduce the IEEE 802.11abg radio model and show how to use available statistic tables to gain insight into network performance
 
 1. Change directory into the Demonstration 3 directory  
 
@@ -71,7 +71,7 @@ This activity will introduce the IEEE 802.11 abg radio model and show how use av
 
   Also worth noting in the [*subid*](https://github.com/adjacentlink/emane/wiki/Physical-Layer-Model#subid) parameter.  You can divide up all OTA packets received by an NEM into two categories: *in-band* and *out-of-band*. An *in-band* packet is for the the same *waveform* as the NEM. An *out-of-band* packet is for a different *waveform* and is treated as noise.
 
-  To be considered the same *waveform*, an OTA packet must match the physical layer registration id, the physical layer sub id, and all of the frequency segments used within the OTA packet must match frequencies in the physical layer's [frequency of interest list](https://github.com/adjacentlink/emane/wiki/Physical-Layer-Model#frequencyofinterest).  If you want to created two networks using the same radio model and frequency set and have them interfere with each other to emulate something like different TRANSECs you can simply change the [*subid*](https://github.com/adjacentlink/emane/wiki/Physical-Layer-Model#subid) associated with each network.
+  To be considered the same *waveform*, an OTA packet must match the physical layer registration id, the physical layer sub id, and all of the frequency segments used within the OTA packet must match frequencies in the physical layer's [frequency of interest list](https://github.com/adjacentlink/emane/wiki/Physical-Layer-Model#frequencyofinterest).  If you want to create two networks using the same radio model and frequency set and have them interfere with each other to emulate something like different TRANSECs you can simply change the [*subid*](https://github.com/adjacentlink/emane/wiki/Physical-Layer-Model#subid) associated with each network.
 
   Lets take a look at *ieee80211abgmac.xml*.
 
@@ -98,13 +98,13 @@ This activity will introduce the IEEE 802.11 abg radio model and show how use av
     2. [*unicastrate*](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model#unicastrate)
     3. [*multicastrate*](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model#multicastrate)
 
-2. Start the demonstration with *demo-start*.
+3. Start the demonstration with *demo-start*.
 
   ```
 [me@host 3]$ sudo ./demo-start
 ```
 
-3. Start up the OLSR topology viewer
+4. Start up the OLSR topology viewer
 
   ```
 [me@host 3]$ ../scripts/olsrlinkview.py &
@@ -112,7 +112,7 @@ This activity will introduce the IEEE 802.11 abg radio model and show how use av
 
   After a few seconds you should see the familiar split network topology. The location events being sent into the emulation during this demonstration correspond to the pathloss values sent in the previous demonstrations.
 
-4. Using *emanesh* take a look at the *NeighborMetricTable* and  *NeighborStatusTable* statistic tables
+5. Using *emanesh* take a look at the *NeighborMetricTable* and  *NeighborStatusTable* statistic tables
 
   ```
 [me@host ~]$ emanesh node-1
@@ -144,9 +144,9 @@ nem 1   mac NeighborStatusTable
 | 65535 | 0       | 2       | 0           | 0.0              | 0.0           | 0.0            | 0.0            |
 ```
 
-  The *NeighborMetricTable* and *NeighborStatusTable*  show similar information. The difference between the two tables is the time window used to average the data.  The *NeighborMetricTable* tracks information on every packet received from every *in-band* IEEE 802.11abg radio model instance or sent from this NEM, over the entire running time of the emulator instance.  The *NeighborStatusTable* tracks only those packets sent or received over the a [metric report interval](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model#radiometricreportinterval).
+  The *NeighborMetricTable* and *NeighborStatusTable*  show similar information. The difference between the two tables is the time window used to average the data.  The *NeighborMetricTable* tracks information on every packet received from every *in-band* IEEE 802.11abg radio model instance or sent from this NEM over the entire running time of the emulator instance.  The *NeighborStatusTable* tracks only those packets sent or received over the [metric report interval](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model#radiometricreportinterval).
 
-  Looking at the the *NeighborMetricTable* we see very low SINR values for packets received from NEMs 7, 8, 9 and 10. This shows us why our network is segmented.  If you query the two tables again you will see that *node-1* is not receiving any more packets from those nodes.  That is because once the *txPower* of an OTA message falls below the *rxSensativity* the physical layer will no longer forward those message to the radio model.
+  Looking at the *NeighborMetricTable*, we see very low SINR values for packets received from NEMs 7, 8, 9 and 10. This shows us why our network is segmented.  If you query the two tables again, you will see that *node-1* is not receiving any more packets from those nodes.  That is because once the *txPower* of an OTA message falls below the *rxSensativity*, the physical layer will no longer forward those message to the radio model.
 
   We can see this by querying the physical layer *BroadcastPacketDropTable0* and *UnicastPacketDropTable0* tables.
 
@@ -170,7 +170,7 @@ nem 1   phy UnicastPacketDropTable0
 
   All the drops in the *Propagation Model* category occurred at initial startup prior to the physical layer propagation model receiving location information for the NEMs.  Notice all the drops in the *Rx Sensitivity* category.  Those are the OTA messages being transmitted by NEMs 7, 8, 9 and 10.
 
-6. We can also determine why packets are being dropped by looking at log messages.  A word of caution here, logs will always effect the fidelity of your emulation.  You should only engage a log level above 3 when you are trying to debug a problem.
+6. We can also determine why packets are being dropped by looking at log messages.  A word of caution here, logs will always affect the fidelity of your emulation.  You should only engage a log level above 3 when you are trying to debug a problem.
 
   Let's take a look at some logs.  Open a terminal window and change directories into the Demonstration 3 directory. Then tail the log file for *node-1*.
 
@@ -205,7 +205,7 @@ nem 1   phy UnicastPacketDropTable0
 log level updated
 ```
 
-  You should now see a very high volume of log messages scrolling your terminal window that is tailing the log file. If you are just interested in drops you can add a *grep* to the end of your *tail*.
+  You should now see a very high volume of log messages scrolling your terminal window that is tailing the log file. If you are just interested in drops, you can add a *grep* to the end of your *tail*.
 
    ```
 [me@host 3]$ tail -f persist/1/var/log/emane.log  | grep drop
