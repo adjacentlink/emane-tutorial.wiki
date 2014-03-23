@@ -377,7 +377,7 @@ nem 8   mac  configuration updated
   Now lets try the single SatCom hop ping again.
 
   ```
-[sgalgano@node-1 ~]$ ping 10.101.0.7 -c 5
+[me@node-1 ~]$ ping 10.101.0.7 -c 5
 PING 10.101.0.7 (10.101.0.7) 56(84) bytes of data.
 64 bytes from 10.101.0.7: icmp_seq=1 ttl=63 time=319 ms
 64 bytes from 10.101.0.7: icmp_seq=2 ttl=63 time=319 ms
