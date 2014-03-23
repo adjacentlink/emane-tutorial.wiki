@@ -563,8 +563,8 @@ Let's try the same things again but this time we'll let the tutorial test flow d
    37 pts/0    Ssl+   0:00 emaneeventd -r -d eventdaemon1.xml -l 3 -f persist/1/var
    46 ?        S<s    0:00 gpsd -P persist/1/var/run/gpsd.pid -G -n -b /dev/pts/0
    52 ?        Ss     0:00 olsrd -f routing1.conf
-   53 ?        Ss     0:00 sshd: sgalgano [priv]
-   56 ?        R      0:00 sshd: sgalgano@pts/1
+   53 ?        Ss     0:00 sshd: me [priv]
+   56 ?        R      0:00 sshd: me@pts/1
    57 pts/1    Ss     0:00 -bash
    87 pts/1    R+     0:00 ps ax
 ```
