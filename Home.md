@@ -26,8 +26,8 @@ Within this tutorial, each demonstration example is contained in its own numeric
 |[[3|Demonstration 3]] | 10| [IEEE 802.11abg](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | Introduction to the IEEE 802.11abg radio model|
 |[[4|Demonstration 4]] | 4 | [IEEE 802.11abg](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | How to use flow control between the emulator and application domains |
 |[[5|Demonstration 5]] | 4 | [IEEE 802.11abg](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model), [RF Pipe](https://github.com/adjacentlink/emane/wiki/RF-Pipe-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | Understanding emulator spectrum monitoring and noise processing|
-|6 | 4 | [RF Pipe](https://github.com/adjacentlink/emane/wiki/RF-Pipe-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | How to use physical layer antenna profiles|
-|7 | 10 | [Comm Effect](https://github.com/adjacentlink/emane/wiki/Comm-Effect-Model) | [Raw](https://github.com/adjacentlink/emane/wiki/Raw-Transport) | Introduction to the Comm Effect utility model and black-box testing|
+|[[6|Demonstration 6]] | 4 | [RF Pipe](https://github.com/adjacentlink/emane/wiki/RF-Pipe-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | How to use physical layer antenna profiles|
+|[[7|Demonstration 7]] | 10 | [Comm Effect](https://github.com/adjacentlink/emane/wiki/Comm-Effect-Model) | [Raw](https://github.com/adjacentlink/emane/wiki/Raw-Transport) | Introduction to the Comm Effect utility model and black-box testing|
 
 ##<a name='Tutorial Test Flow'></a> Tutorial Test Flow
 
