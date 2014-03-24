@@ -1,6 +1,6 @@
 ## Purpose
 
-This demonstration will use the Comm Effect utility model along with the Raw Transport to demonstrate how to use EMANE for black-box testing.  
+This demonstration will use the Comm Effect utility model, along with the Raw Transport, to demonstrate how to use EMANE for black-box testing.  
 
 ## Background
 
@@ -11,7 +11,7 @@ Background information for this demonstration includes:
 
 ## Activity 1 - Network appliance testing
 
-This activity will demonstrate using the emulator as a substitute for some of the more pricer network emulators on the market. Since we don't have 10 network appliances at the ready, we will be using the 10 LXC containers as network appliances.  We will only run *olsrd* in each container, to represent some sort of network application.  You can image any appliance, from a webcam to an IP phone. The point is that we are not installing/running anything special in the container. We are treating it as a black-box.
+This activity will demonstrate the use of EMANE with the Comm Effect utility model as a substitute for some of the more pricier network emulators on the market today. Since we don't have 10 network appliances at the ready, we will be using the 10 LXC containers as network appliances.  We will only run *olsrd* in each container, to represent some sort of network application.  You can image any appliance, from a webcam to an IP phone. The point is that we are not installing/running anything special in the container. We are treating it as a black-box.
 
 1. Change directory into the Demonstration 7 directory  
 
@@ -115,17 +115,17 @@ This activity will demonstrate using the emulator as a substitute for some of th
 
   Similar to [[Demonstration 2]], all the NEMs are contained in a single emulator instance. The same words of caution apply about performance issues related to running multiple NEMs per emulator instance. Again, we'll be fine in this case.
 
-  The [Raw Transport](https://github.com/adjacentlink/emane/wiki/Raw Transport) uses an existing network interface as the emulation transport boundary.  All Ethernet frames coming across this interface will be sucked into the emulator using [*libpcap*](http://www.tcpdump.org). Likewise, all completed traffic will be written back out the interface in a similar manner. Once you start the emulator you should not route any traffic over the interface.  In fact, don't even give the interface an address. It is will save you the temptation.
+  The [Raw Transport](https://github.com/adjacentlink/emane/wiki/Raw Transport) uses an existing network interface as the emulation transport boundary.  All Ethernet frames coming across this interface will be sucked into the emulator using [*libpcap*](http://www.tcpdump.org). Likewise, all completed traffic will be written back out the interface in a similar manner. Once you start the emulator, you should not route any traffic over the interface. In fact, to avoid the temptation to route traffic over the interface, don't even give the interface an address.
 
   Each of the 10 containers have two *vifs* on the host: *veth\<NODEID\>.1* and *veth\<NODEID\>.2*. The tutorial test flow bridges all the *veth\<NODEID\>.1* interfaces together using the *emanenode0* bridge. We are going to use the emulator to bridge all the *veth\<NODEID\>.2* interfaces. This is the equivalent of having 10 physical NICs on a box, plugging one network appliance into each and using the emulator to bridge them together.
 
-  If you are paying close attention you might have spotted something new in *platform.xml*. Each NEM has an additional *group* attribute specified for their *transport* element.
+  If you are paying close attention, you might have spotted something new in *platform.xml*. Each NEM has an additional *group* attribute specified for their *transport* element.
 
   ```xml
  <transport definition="transraw.xml" group="alpha">
 ```
 
-  This *group* attribute is a simple label that acts as hint to *emanegentransport*. All transports with the same group will reside in the same *emanetransportd* instance.
+  This *group* attribute is a simple label that acts as a hint to *emanegentransport*. All transports with the same group will reside in the same *emanetransportd* instance.
 
   ```xml
 <?xml version="1.0" encoding="UTF-8"?>
