@@ -22,7 +22,7 @@ Lets start up our first demonstration, Demonstration 0.
 
 2. Take a look at the contents of the demonstration directory  
   ```
-[me@host 2]$ ls
+[me@host 0]$ ls
 bypassmac.xml     gpsdlocationagent1.xml     platform1.xml
 bypassnem.xml     gpsdlocationagent2.xml     platform2.xml
 bypassphy.xml     Makefile                   routing1.conf
@@ -343,7 +343,8 @@ Starting lxc instance: node-2
 
   ```
 [me@host ~]$ ssh node-1
-[me@node-1 ~]$ 
+[me@node-1 ~]$ cd /var/lib/emanenode
+[me@node-1 emanenode]$ 
 ```
 
   The */var/lib/emanenode* directory is a bind mount of whatever is the current running demonstration directory. Check it out by listing the directory contents.
