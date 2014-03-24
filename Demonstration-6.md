@@ -106,7 +106,7 @@ This activity will create a four node RF Pipe network. NEMs 2 and 3 are each con
 ``` 
   The only difference between what we have seen so far, is that [*fixedantennagainenable*](https://github.com/adjacentlink/emane/wiki/Physical-Layer-Model#fixedantennagainenable) is *off*. *platform4.xml* is identical to *platform1.xml*, with just the NEM Id and the transport boundary address differing.
 
-4. In order to use antenna profiles *all* NEMs must be aware of the location and the antenna profile information in use by all NEMs using antenna profiles.  In this demonstration, we will be publishing this information using the *emaneeventservice*.
+4. In order to use antenna profiles, *all* NEMs must be aware of the location and the antenna profile information in use by all NEMs using antenna profiles.  In this demonstration, we will be publishing this information using the *emaneeventservice*.
 
   Take a look at *scenario.eel*.
 
@@ -150,7 +150,7 @@ This activity will create a four node RF Pipe network. NEMs 2 and 3 are each con
        NEM 4 and NEM 3 are pointing at each other but blocked
 
     4. NEM 2 and NEM 3 see each other  
-       NEM 4 and NEM 3 are see each other 
+       NEM 4 and NEM 3 see each other 
 
   The four stages are illustrated below:
 
