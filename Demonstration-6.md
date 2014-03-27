@@ -156,6 +156,10 @@ This activity will create a four node RF Pipe network. NEMs 2 and 3 are each con
 
   [[images/demonstration6-antenna.png]]
 
+  The antenna and blockage patterns for each stage: 
+
+  [[images/demonstration6-antennasummary.png]]
+
 5. Start up the OLSR topology viewer
 
   ```
