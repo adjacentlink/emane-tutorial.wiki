@@ -8,6 +8,7 @@ Background information for this demonstration includes:
 
  * [Platform Orientation](https://github.com/adjacentlink/emane/wiki/Platform-Orientation)
  * [Computing Antenna Gain](https://github.com/adjacentlink/emane/wiki/Computing-Antenna-Gain)
+ * [Antenna Profiles](https://github.com/adjacentlink/emane/wiki/Antenna-Profile)
 
 ## Activity 1 - Antenna Gain 
 
