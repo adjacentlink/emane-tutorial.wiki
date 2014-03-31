@@ -46,7 +46,7 @@ This activity will create a four node RF Pipe network. NEMs 2 and 3 are each con
 ```
   There is new parameter present that we have not seen before: [*antennaprofilemanifesturi*](https://github.com/adjacentlink/emane/wiki/Configuring-the-Emulator#antennaprofilemanifesturi). This parameter tells the emulator to load a manifest of antenna and blockage profiles.  Every emulator instance taking part in this emulation will need to load the same manifest. 
 
-  If you follow the indirection chain to *rfpipenem.xml* and then onto *rfpipemac.xml*, you will see the usual configuration we have been using so far. The most important item to notice is that NEM 1 will be using a [*fixedantennagain*](https://github.com/adjacentlink/emane/wiki/Physical-Layer-Model#fixedantennagain) of 0dbi.
+  If you follow the indirection chain to *rfpipenem.xml* and then onto *rfpipemac.xml*, you will see the usual configuration we have been using so far. The most important item to notice is that NEM 2 will be using a [*fixedantennagain*](https://github.com/adjacentlink/emane/wiki/Physical-Layer-Model#fixedantennagain) of 0dbi.
 
   A quick comparison with *platform3.xml* will show that NEM 3 is using a [*fixedantennagain*](https://github.com/adjacentlink/emane/wiki/Physical-Layer-Model#fixedantennagain) of 5dbi.
 
