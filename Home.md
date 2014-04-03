@@ -7,6 +7,8 @@ In order to run the demonstration examples you will need the following applicati
 * [mgen](http://www.nrl.navy.mil/itd/ncs/products/mgen)
 * [pynodestatviz](https://github.com/adjacentlink/pynodestatviz)
 
+The EMANE tutorial has been tested on Fedora 20 and Ubuntu 13.10. See the [[Install]] page for installation instructions.
+
 ## Contents
  - [Demonstrations](#Demonstrations)
  - [Tutorial Test Flow](#Tutorial Test Flow)
@@ -99,34 +101,7 @@ Each LXC container instance has two interfaces: *eth1* and *eth2*. The *eth1* in
 | 9       | 10.99.0.9          | 10.100.0.9            |
 | 10      | 10.99.0.10         | 10.100.0.10           |
 
-All demonstrations, with the exception of demonstration 2, will create a virtual interface (*vif*) within the containers named *emane0*, for use as the *Radio Interface*. Demonstration 2 will configure *eth1* as the *Radio Interface*.
-
-To make things a little easier you should add the following to your */etc/hosts* file
-
-```
-10.99.0.1 node-1
-10.99.0.2 node-2
-10.99.0.3 node-3
-10.99.0.4 node-4
-10.99.0.5 node-5
-10.99.0.6 node-6
-10.99.0.7 node-7
-10.99.0.8 node-8
-10.99.0.9 node-9
-10.99.0.10 node-10
-10.99.0.100 node-server
-
-10.100.0.1 radio-1
-10.100.0.2 radio-2
-10.100.0.3 radio-3
-10.100.0.4 radio-4
-10.100.0.5 radio-5
-10.100.0.6 radio-6
-10.100.0.7 radio-7
-10.100.0.8 radio-8
-10.100.0.9 radio-9
-10.100.0.10 radio-10
-```
+All demonstrations, with the exception of demonstration 7, will create a virtual interface (*vif*) within the containers named *emane0*, for use as the *Radio Interface*. Demonstration 7 will configure *eth1* as the *Radio Interface*.
 
 From your host machine you can ssh into a container using the *10.99.0.0/24* network (*node-\<NODEID\>* host names). From within each container you can route traffic through the emulation using the *10.100.0.0/24* network (*radio-<NODEID>* host names).
 
