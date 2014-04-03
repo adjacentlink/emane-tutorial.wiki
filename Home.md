@@ -5,7 +5,7 @@ In order to run the demonstration examples you will need the following applicati
 * [olsrd](http://www.olsr.org)
 * [iperf](http://sourceforge.net/projects/iperf)
 * [mgen](http://www.nrl.navy.mil/itd/ncs/products/mgen)
-* pynodestatviz
+* [pynodestatviz](https://github.com/adjacentlink/pynodestatviz)
 
 ## Contents
  - [Demonstrations](#Demonstrations)
