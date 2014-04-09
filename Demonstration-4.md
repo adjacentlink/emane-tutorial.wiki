@@ -10,7 +10,13 @@ Background information for this demonstration includes:
  * [Virtual Transport](https://github.com/adjacentlink/emane/wiki/Virtual-Transport)
  * [Flow Control](https://github.com/adjacentlink/emane/wiki/Flow-Control)
 
-## Activity 1 - Flow control in action 
+## Activity 1 - Flow control in action
+
+**!! WARNING - This activity will not function correctly when using kernel versions > 3.7 !!**
+
+Changes were made to the tuntap driver in kernel version 3.8 which remove support for flow control. We are working on a patch.
+
+===
 
 This activity will create two IEEE 802.11abg networks. Each network will be separated by frequency without any interference. Network 1 will contain NEMs 1 and 2, and *will not* have flow control enabled.  Network 2 will contain NEMs 3 and 4, and *will* have flow control enabled.
 
@@ -269,159 +275,8 @@ nem 3   mac UnicastPacketDropTable0
 
 ## Activity 2 - *txqueuelen* - Friend or Foe?
 
-For this activity we are going to discover the roll the *vif's* *txqueuelen* configuration plays in the success or failure of flow control. 
+**!! WARNING - This activity will not function correctly when using kernel versions > 3.7 !!**
 
-1. Take a look at the *node-preapplication* script in the demonstration directory.
+*Looking for Activity 2?* It does not work correctly. Changes were made to the tuntap driver in kernel version 3.8 which remove support for flow control. We are working on a patch.
 
-  ```
-#!/bin/bash -
-ifconfig emane0 txqueuelen 8192
-```
-
-  This script played a hidden role in the previous activity.  In order to understand what it does, let's comment out the ifconfig line and rerun the demonstration.
-
-   Modify the script so it looks like this:
-
-   ```
-#!/bin/bash -
-#ifconfig emane0 txqueuelen 8192
-```
-
-2. Let' start the demonstration and then we'll figure out exactly what we are seeing
-
-  ```
-[me@host 4]$ sudo ./demo-start
-```
-
-  It will take 30 seconds for the demonstration to start.
-
-3. **Spoiler Alert** After a few seconds, a series of tailed *iperf* log files will be displayed.
-
-  Here is what you'll see after the entire demonstration has run its course.
-
-  NEM 1  *iperf* output  *persist/1/var/log/iperf.log*
-  ```
-------------------------------------------------------------
-Client connecting to 10.100.0.2, UDP port 5001
-Sending 1024 byte datagrams
-UDP buffer size: 4.50 KByte (WARNING: requested 1.00 KByte)
-------------------------------------------------------------
-[  3] local 10.100.0.1 port 58550 connected with 10.100.0.2 port 5001
-[ ID] Interval       Transfer     Bandwidth
-[  3]  0.0- 2.0 sec   977 KBytes  4.00 Mbits/sec
-[  3]  2.0- 4.0 sec   977 KBytes  4.00 Mbits/sec
-[  3]  4.0- 6.0 sec   976 KBytes  4.00 Mbits/sec
-[  3]  6.0- 8.0 sec   977 KBytes  4.00 Mbits/sec
-[  3]  8.0-10.0 sec   976 KBytes  4.00 Mbits/sec
-[  3]  0.0-10.0 sec  4.77 MBytes  4.00 Mbits/sec
-[  3] Sent 4884 datagrams
-[  3] Server Report:
-[  3]  0.0-12.4 sec  1.28 MBytes   868 Kbits/sec   7.400 ms 3570/ 4883 (73%)
-[  3]  0.0-12.4 sec  1 datagrams received out-of-order
-```                                                                                                        
-
-  NEM 2  *iperf* output  *persist/2/var/log/iperf.log*
-  ```
-------------------------------------------------------------
-Server listening on UDP port 5001
-Receiving 1024 byte datagrams
-UDP buffer size:  208 KByte (default)
-------------------------------------------------------------
-[  3] local 10.100.0.2 port 5001 connected with 10.100.0.1 port 58550
-[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
-[  3]  0.0- 2.0 sec   211 KBytes   864 Kbits/sec   0.973 ms  509/  720 (71%)
-[  3]  2.0- 4.0 sec   212 KBytes   868 Kbits/sec   0.943 ms  767/  979 (78%)
-[  3]  4.0- 6.0 sec   212 KBytes   868 Kbits/sec   0.955 ms  765/  977 (78%)
-[  3]  6.0- 8.0 sec   212 KBytes   868 Kbits/sec   1.022 ms  764/  976 (78%)
-[  3]  8.0-10.0 sec   211 KBytes   864 Kbits/sec   0.991 ms  764/  975 (78%)
-[  3] 10.0-12.0 sec   213 KBytes   872 Kbits/sec   7.370 ms    2/  215 (0.93%)
-[  3]  0.0-12.4 sec  1.28 MBytes   868 Kbits/sec   7.401 ms 3570/ 4883 (73%)
-[  3]  0.0-12.4 sec  1 datagrams received out-of-order
-```
-   NEM 3  *iperf* output  *persist/3/var/log/iperf.log*
-   ```
-------------------------------------------------------------
-Client connecting to 10.100.0.4, UDP port 5001
-Sending 1024 byte datagrams
-UDP buffer size: 4.50 KByte (WARNING: requested 1.00 KByte)
-------------------------------------------------------------
-[  3] local 10.100.0.3 port 59687 connected with 10.100.0.4 port 5001
-[ ID] Interval       Transfer     Bandwidth
-[  3]  0.0- 2.0 sec   977 KBytes  4.00 Mbits/sec
-[  3]  2.0- 4.0 sec   977 KBytes  4.00 Mbits/sec
-[  3]  4.0- 6.0 sec   976 KBytes  4.00 Mbits/sec
-[  3]  6.0- 8.0 sec   977 KBytes  4.00 Mbits/sec
-[  3]  8.0-10.0 sec   976 KBytes  4.00 Mbits/sec
-[  3]  0.0-10.0 sec  4.77 MBytes  4.00 Mbits/sec
-[  3] Sent 4884 datagrams
-[  3] WARNING: did not receive ack of last datagram after 10 tries.
-```
-                                                                                                     
-  NEM 4  *iperf* output  *persist/4/var/log/iperf.log*
-  ```
-------------------------------------------------------------
-Server listening on UDP port 5001
-Receiving 1024 byte datagrams
-UDP buffer size:  208 KByte (default)
-------------------------------------------------------------
-[  3] local 10.100.0.4 port 5001 connected with 10.100.0.3 port 59687
-[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
-[  3]  0.0- 2.0 sec   210 KBytes   860 Kbits/sec   7.409 ms    0/  210 (0%)
-[  3]  2.0- 4.0 sec   212 KBytes   868 Kbits/sec   7.406 ms    0/  212 (0%)
-[  3]  4.0- 6.0 sec   211 KBytes   864 Kbits/sec   7.434 ms    0/  211 (0%)
-[  3]  6.0- 8.0 sec   211 KBytes   864 Kbits/sec   0.966 ms  709/  920 (77%)
-[  3]  8.0-10.0 sec   212 KBytes   868 Kbits/sec   0.984 ms  767/  979 (78%)
-[  3] 10.0-12.0 sec   211 KBytes   864 Kbits/sec   0.997 ms  758/  969 (78%)
-[  3] 12.0-14.0 sec   210 KBytes   860 Kbits/sec   0.951 ms  761/  971 (78%)
-[  3]  0.0-14.8 sec  1.53 MBytes   864 Kbits/sec   0.951 ms 3316/ 4882 (68%)
-```
-
-4. *So what happened?*
-
-  Network 1, the non flow control network, lost the same ~73% of the offered load.  Again, we can verify this by looking at the *UnicastPacketDropTable0* for *node-1*.
-
-  ```
-[me@host ~]$ emanesh node-1 get table '*' mac  UnicastPacketDropTable0
-nem 1   mac UnicastPacketDropTable0
-| NEM | SINR | Reg Id | Dst MAC | Queue Overflow | Bad Control | Bad Spectrum Query | Flow Control | Duplicate | Rx During Tx | Hidden Busy |
-| 2   | 0    | 0      | 0       | 3571           | 0           | 0                  | 0            | 0         | 0            | 0           |
-```
-
-  But look what happened to Network 2, the flow control enabled configuration. It experienced ~68% loss of the offered load this time. If we look at the the *UnicastPacketDropTable0* for *node-3* we can see that NEM 3 did not drop the packets due to queue overflow.
-
-  ```
-[me@host ~]$ emanesh node-3 get table '*' mac  UnicastPacketDropTable0
-nem 3   mac UnicastPacketDropTable0
-| NEM | SINR | Reg Id | Dst MAC | Queue Overflow | Bad Control | Bad Spectrum Query | Flow Control | Duplicate | Rx During Tx | Hidden Busy |
-| 4   | 0    | 0      | 0       | 0              | 0           | 0                  | 1            | 0         | 0            | 0           |
-```
-
-  *So who dropped them?* There is just one more place to look - the *vif*. Open a terminal window and ssh to *node-3* and check the *vif* drop count.
-
-   ```
-[me@host ~]$ ssh node-3
-[me@node-3 ~]$ ifconfig emane0
-emane0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
-        inet 10.100.0.3  netmask 255.255.255.0  broadcast 10.100.0.255
-        inet6 fe80::2:ff:fe00:3  prefixlen 64  scopeid 0x20<link>
-        ether 02:02:00:00:00:03  txqueuelen 500  (Ethernet)
-        RX packets 12  bytes 10744 (10.4 KiB)
-        RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 1593  bytes 1685354 (1.6 MiB)
-        TX errors 0  dropped 3317 overruns 0  carrier 0  collisions 0
-```
-  
-  There it is in the last line: *dropped 3317*.  NICs, *vifs* included, have separate discard policies for their device queue.  Relatively recent changes to the *tuntap* interface have changed the way they use the *txqueuelen* value.  By default *txqueuelen* is 500.
-
-  From a brief look at the tuntap code, it appears *txqueuelen* is treated as a packet queue size and is divided by 8 (number of queues) to come up with the actual packet queue size to enforce.
-
-  In the previous activity, *txqueuelen* was set to 8192, resulting in a device packet queue size of 1024.  In order to use EMANE flow control we had to set *txqueuelen* large enough for it not to overflow before the application socket queues blocked.
-
-  This one threw us for a loop when we first encountered it.
-
-5. Once you are finished, stop the demonstration with *demo-stop*.
-
-  ```
-[me@host 4]$ sudo ./demo-stop
-```
 
