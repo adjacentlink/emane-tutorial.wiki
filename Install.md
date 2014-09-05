@@ -4,7 +4,7 @@ You can also use the latest [EMANE Demo VM](http://adjacentlink.com/training/ema
 
 ## <a name='Contents'></a>Contents
 * [Fedora 20](#Fedora 20)
-* [Ubuntu 13.10](#Ubuntu 13.10)
+* [Ubuntu 14.04 LTS](#Ubuntu 14.04 LTS)
 
 ## <a name='Fedora 20'></a>Fedora 20
 
@@ -70,9 +70,9 @@ iperf multitail openssh-server tkinter python-pmw python-lxml
 10.100.0.10 radio-10
 ```
 
-## <a name='Ubuntu 13.10'></a>Ubuntu 13.10
+## <a name='Ubuntu 14.04 LTS'></a>Ubuntu 14.04 LTS
 
-1. Install EMANE from pre-built packages following these [instructions](https://github.com/adjacentlink/emane/wiki/Install#ubuntu-1310-amd64) or build from source following these [instructions](https://github.com/adjacentlink/emane/wiki/Build).
+1. Install EMANE from pre-built packages following these [instructions](https://github.com/adjacentlink/emane/wiki/Install#ubuntu-1404-lts-amd64) or build from source following these [instructions](https://github.com/adjacentlink/emane/wiki/Build).
 
 2. Install tutorial dependencies:
 
