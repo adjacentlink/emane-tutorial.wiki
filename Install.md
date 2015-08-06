@@ -79,7 +79,7 @@ iperf multitail openssh-server tkinter python-pmw python-lxml
   ```
 # sudo apt-get install lxc bridge-utils mgen fping gpsd gpsd-clients \
 iperf multitail olsrd openssh-server python-tk python-pmw python-lxml \
-python-stdeb
+python-stdeb build-essential
 ```
 
 3. Build and install [pynodestatviz](https://github.com/adjacentlink/pynodestatviz):
