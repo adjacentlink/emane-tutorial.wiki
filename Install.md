@@ -3,12 +3,12 @@ The following instructions are for installing the EMANE tutorial and its package
 You can also use the latest [EMANE Demo VM](http://adjacentlink.com/training/emane/emanedemo-0.9.x.20140324-2.tar.bz2) to run the EMANE tutorial.
 
 ## <a name='Contents'></a>Contents
-* [Fedora 20](#Fedora 20)
+* [Fedora 23](#Fedora 23)
 * [Ubuntu 14.04 LTS](#Ubuntu 14.04 LTS)
 
-## <a name='Fedora 20'></a>Fedora 20
+## <a name='Fedora 23'></a>Fedora 23
 
-1. Install EMANE from pre-built packages following these [instructions](https://github.com/adjacentlink/emane/wiki/Install#fedora-20-x86_64) or build from source following these [instructions](https://github.com/adjacentlink/emane/wiki/Build).
+1. Install EMANE from pre-built packages following these [instructions](https://github.com/adjacentlink/emane/wiki/Install#fedora-23-x86_64) or build from source following these [instructions](https://github.com/adjacentlink/emane/wiki/Build).
 
 2. Install tutorial dependencies:
 
@@ -38,13 +38,7 @@ iperf multitail openssh-server tkinter python-pmw python-lxml
 # make
 ```
 
-7. Create the common container mount point:
-
-  ```
-# sudo mkdir -p /var/lib/emanenode
-```
-
-8. Update your */etc/hosts* file to include the following:
+7. Update your */etc/hosts* file to include the following:
 
   ```
 10.99.0.1 node-1
@@ -99,13 +93,7 @@ python-stdeb build-essential
 # make
 ```
 
-5. Create the common container mount point:
-
-  ```
-# sudo mkdir -p /var/lib/emanenode
-```
-
-6. Update your */etc/hosts* file to include the following:
+5. Update your */etc/hosts* file to include the following:
 
   ```
 10.99.0.1 node-1
