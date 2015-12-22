@@ -7,7 +7,7 @@ In order to run the demonstration examples you will need the following applicati
 * [mgen](http://www.nrl.navy.mil/itd/ncs/products/mgen)
 * [pynodestatviz](https://github.com/adjacentlink/pynodestatviz)
 
-The EMANE tutorial has been tested on Fedora 20 and Ubuntu 14.04 LTS. See the [[Install]] page for installation instructions.
+The EMANE tutorial has been tested on Fedora 23, CentOS 7 and Ubuntu 14.04 LTS. See the [[Install]] page for installation instructions.
 
 ## Contents
  - [Demonstrations](#Demonstrations)
