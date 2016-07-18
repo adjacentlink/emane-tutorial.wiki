@@ -35,7 +35,7 @@ Within this tutorial, each demonstration example is contained in its own numeric
 
 Makefiles are used to generate portions of the configuration for each demonstration from a series of template files. Using information in these files as well as variables defined in the Makefiles themselves, a *demo-start* and *demo-stop* script is created that simply calls the *scripts/democtl-host* script with the appropriate demonstration parameters.
 
-The *democtl-host* script will launch a number of LXC containers using *lxs-execute* to invoke the *scripts/demo-init* script for each container. Each *demo-init* script instance is aware of its associated *NODEID* and looks for specific files in the demonstration directory in order to determine which applications and services to run.
+The *democtl-host* script will launch a number of LXC containers using *lxc-execute* to invoke the *scripts/demo-init* script for each container. Each *demo-init* script instance is aware of its associated *NODEID* and looks for specific files in the demonstration directory in order to determine which applications and services to run.
 
 | File | Action If Present|
 |------|--------|
