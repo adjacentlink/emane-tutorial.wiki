@@ -207,7 +207,7 @@ eventservice.xml  NO-node-routing
 </eventdaemon>
 ```
 
-  By now you should be recognize the EMANE application configuration pattern.  The top level configuration parameters are for the application - in this case *emaneeventd*.
+  By now you should recognize the EMANE application configuration pattern.  The top level configuration parameters are for the application - in this case *emaneeventd*.
 
     1. [eventservicegroup](https://github.com/adjacentlink/emane/wiki/Configuring-the-Event-Daemon#eventservicegroup)
     2. [eeventservicedevice](https://github.com/adjacentlink/emane/wiki/Configuring-the-Event-Daemon#eventservicedevice)
