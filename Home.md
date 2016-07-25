@@ -6,6 +6,7 @@ In order to run the demonstration examples you will need the following applicati
 * [iperf](http://sourceforge.net/projects/iperf)
 * [mgen](http://www.nrl.navy.mil/itd/ncs/products/mgen)
 * [pynodestatviz](https://github.com/adjacentlink/pynodestatviz)
+* [opentestpoint](https://github.com/adjacentlink/opentestpoint), [opentestpoint-probe-emane](https://github.com/adjacentlink/opentestpoint-probe-emane)
 
 The EMANE tutorial has been tested on Fedora 23, CentOS 7 and Ubuntu 14.04 LTS. See the [[Install]] page for installation instructions.
 
@@ -18,7 +19,7 @@ The EMANE tutorial has been tested on Fedora 23, CentOS 7 and Ubuntu 14.04 LTS. 
 
 ##<a name='Demonstrations'></a> Demonstrations
 
-Within this tutorial, each demonstration example is contained in its own numeric directory.  There are a total of 8 demonstrations. Follow the numeric demonstration links for a detailed guide to each one.
+Within this tutorial, each demonstration example is contained in its own numeric directory.  There are a total of 9 demonstrations. Follow the numeric demonstration links for a detailed guide to each one.
 
 | Demo | Containers | Models |Transport|Description |
 |------|------------|--------|---------|------------|
@@ -30,7 +31,7 @@ Within this tutorial, each demonstration example is contained in its own numeric
 |[[5|Demonstration 5]] | 4 | [IEEE 802.11abg](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model), [RF Pipe](https://github.com/adjacentlink/emane/wiki/RF-Pipe-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | Understanding emulator spectrum monitoring and noise processing|
 |[[6|Demonstration 6]] | 4 | [RF Pipe](https://github.com/adjacentlink/emane/wiki/RF-Pipe-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | How to use physical layer antenna profiles|
 |[[7|Demonstration 7]] | 10 | [Comm Effect](https://github.com/adjacentlink/emane/wiki/Comm-Effect-Model) | [Raw](https://github.com/adjacentlink/emane/wiki/Raw-Transport) | Introduction to the Comm Effect utility model and black-box testing|
-
+|[[8|Demonstration 8]] | 10 | [TDMA](https://github.com/adjacentlink/emane/wiki/TDMA-Model) | [Virtual](https://github.com/adjacentlink/emane/wiki/Virtual-Transport) | Introduction to the TDMA Event Scheduler radio model|
 ##<a name='Tutorial Test Flow'></a> Tutorial Test Flow
 
 Makefiles are used to generate portions of the configuration for each demonstration from a series of template files. Using information in these files as well as variables defined in the Makefiles themselves, a *demo-start* and *demo-stop* script is created that simply calls the *scripts/democtl-host* script with the appropriate demonstration parameters.
