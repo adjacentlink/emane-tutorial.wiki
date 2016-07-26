@@ -193,7 +193,7 @@ eventservice.xml  NO-node-routing
 
   *eventdaemon1.xml* and *eventdaemon2.xml* are the input configuration files for the event daemon instances ([*emaneeventd*](https://github.com/adjacentlink/emane/wiki/Man-Page-emaneeventd) application) that will run on *node-1* and *node-2*, respectively.
 
-  *eventservice.xml* is the input configuration files for the event service instance ([*emaneeventservice*](https://github.com/adjacentlink/emane/wiki/Man-Page-emaneeventservice application) that will run on the host.
+  *eventservice.xml* is the input configuration files for the event service instance ([*emaneeventservice*](https://github.com/adjacentlink/emane/wiki/Man-Page-emaneeventservice) application) that will run on the host.
 
   We'll start with the configuration for *emaneeventd*. Let's take a look at *eventdaemon1.xml*
 
@@ -300,28 +300,26 @@ Starting lxc instance: node-1
 Starting lxc instance: node-2
 ```
 
-2. Open up a terminal window and ssh into *node-1*. Then change to the */var/lib/emanenode* directory.
+2. Open up a terminal window and ssh into *node-1*. Then change to the *emane-tutorial/0* directory.
 
   ```
 [me@host ~]$ ssh node-1
-[me@node-1 ~]$ cd /var/lib/emanenode
-[me@node-1 emanenode]$ 
+[me@node-1 ~]$ cd emane-tutorial/0
+[me@node-1 0]$ 
 ```
-
-  The */var/lib/emanenode* directory is a bind mount of whatever is the current running demonstration directory. Check it out by listing the directory contents.
-
+  
 3. Open another terminal window and do the same for *node-2*.
 
   ```
 [me@host ~]$ ssh node-2
-[me@node-2 ~]$ cd /var/lib/emanenode
-[me@node-2 emanenode]$ 
+[me@node-2 ~]$ cd emane-tutorial/0
+[me@node-2 0]$ 
 ```
 
 4. Pick a test node and take a look at the existing network interfaces and routes.
 
   ```
-[me@node-1 emanenode]$ ifconfig
+[me@node-1 0]$ ifconfig
 eth1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 10.99.0.1  netmask 255.255.255.0  broadcast 10.99.0.255
         inet6 fe80::1ff:fe01:1  prefixlen 64  scopeid 0x20<link>
@@ -340,7 +338,7 @@ lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 ```
   ```
-[me@node-1 emanenode]$ route -n
+[me@node-1 0]$ route -n
 Kernel IP routing table
 Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 10.99.0.0       0.0.0.0         255.255.255.0   U     0      0        0 eth1
@@ -351,19 +349,19 @@ Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
  On *node-1* start *emane*
 
   ```
-[me@node-1 emanenode]$ sudo emane platform1.xml -r -d -l 3 -f persist/1/var/log/emane.log
+[me@node-1 0]$ sudo emane platform1.xml -r -d -l 3 -f persist/1/var/log/emane.log
 ```
 
   On *node-2* start *emane*
 
   ```
-[me@node-2 emanenode]$ sudo emane platform2.xml -r -d -l 3 -f persist/2/var/log/emane.log
+[me@node-2 0]$ sudo emane platform2.xml -r -d -l 3 -f persist/2/var/log/emane.log
 ```
 
  Now take a look at the current interfaces.
 
   ```
-[me@node-2 emanenode]# ifconfig 
+[me@node-2 0]# ifconfig 
 emane0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         inet 10.100.0.2  netmask 255.255.255.0  broadcast 10.100.0.255
         inet6 fe80::2:ff:fe00:2  prefixlen 64  scopeid 0x20<link>
@@ -397,13 +395,13 @@ lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
   On *node-1* ping *radio-2*
 
   ```
-[me@node-1 emanenode]$ ping radio-2
+[me@node-1 0]$ ping radio-2
 ```
 
   On *node-2* ping *radio-1*
 
   ```
-[me@node-2 emanenode]$ ping radio-1
+[me@node-2 0]$ ping radio-1
 ```
 
   We are not quite done yet though.  There is more to start.
@@ -413,13 +411,13 @@ lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
  On *node-1* start *olsrd*
 
   ```
-[me@node-1 emanenode]$ sudo olsrd -f routing1.conf
+[me@node-1 0]$ sudo olsrd -f routing1.conf
 ```
 
   On *node-2* start *olsrd*
 
   ```
-[me@node-2 emanenode]$ sudo olsrd -f routing2.conf
+[me@node-2 0]$ sudo olsrd -f routing2.conf
 ```
 
 9. Back in your host shell window, start up the simple OLSR topology viewer
@@ -439,26 +437,26 @@ lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
  On *node-1* start *emaneventd*
 
   ```
-[me@node-1 emanenode]$ sudo emaneeventd eventdaemon1.xml -r -d -l 3 -f persist/1/var/log/emaneeventd.log
+[me@node-1 0]$ sudo emaneeventd eventdaemon1.xml -r -d -l 3 -f persist/1/var/log/emaneeventd.log
 ```
 
   On *node-2* start *emaneeventd*
 
   ```
-[me@node-2 emanenode]$ sudo emaneeventd eventdaemon2.xml -r -d -l 3 -f persist/2/var/log/emaneeventd.log
+[me@node-2 0]$ sudo emaneeventd eventdaemon2.xml -r -d -l 3 -f persist/2/var/log/emaneeventd.log
 ```
 
 
  On *node-1* start *gpsd*
 
   ```
-[me@node-1 emanenode]$ sudo gpsd -G -n -b $(cat persist/1/var/run/gps.pty)
+[me@node-1 0]$ sudo gpsd -G -n -b $(cat persist/1/var/run/gps.pty)
 ```
 
   On *node-2* start *gpsd*
 
   ```
-[me@node-2 emanenode]$ sudo gpsd -G -n -b $(cat persist/2/var/run/gps.pty)
+[me@node-2 0]$ sudo gpsd -G -n -b $(cat persist/2/var/run/gps.pty)
 ```
 
   You still will not see position information on the topology viewer. We need to generate some location events.
