@@ -171,7 +171,7 @@ pipe 4
   It is not running. That is because the demonstration directory contains *NO-host-emaneeventservice*. But let's pretend for second that we did not realize that we were not sending pathloss events or maybe we were sending them but using the wrong multicast device.  We can use the [EMANE Shell](https://github.com/adjacentlink/emane/wiki/EMANE-Shell), *emansh* (read as *EMANE Shell*), to see why the emulator is dropping packets.
 
   ```
-[me@host ~]$ emanesh node-10 get table '*' phy BroadcastPacketDropTable0 UnicastPacketDropTable0  
+[me@host ~]$ emanesh node-10 get table nems phy BroadcastPacketDropTable0 UnicastPacketDropTable0  
 nem 10  phy BroadcastPacketDropTable0
 | NEM | Out-of-Band | Rx Sensitivity | Propagation Model | Gain Location | Gain Horizon | Gain Profile | Not FOI | Spectrum Clamp |
 | 1   | 0           | 0              | 185               | 0             | 0            | 0            | 0       | 0              |
@@ -192,7 +192,7 @@ nem 10  phy UnicastPacketDropTable0
   We can verify that by checking to see if any of the NEMs have received pathloss events.
 
   ```
-[me@host ~]$ for node in $(seq 1 10); do emanesh node-$node get table '*' phy  PathlossEventInfoTable; done
+[me@host ~]$ for node in $(seq 1 10); do emanesh node-$node get table nems phy  PathlossEventInfoTable; done
 nem 1   phy PathlossEventInfoTable
 | NEM | Forward Pathloss | Reverse Pathloss |
 .  
@@ -235,7 +235,7 @@ nem 10  phy PathlossEventInfoTable
   Now if we use *emanesh* to check the pathloss table for NEM 10 we should see 90dB from all nodes.
 
   ```
-[me@host ~]$ emanesh node-10 get table '*' phy  PathlossEventInfoTable
+[me@host ~]$ emanesh node-10 get table nems phy  PathlossEventInfoTable
 nem 10  phy PathlossEventInfoTable
 | NEM | Forward Pathloss | Reverse Pathloss |
 | 1   | 90.0             | 90.0             |
@@ -411,7 +411,7 @@ From radio-1 (10.100.0.1) icmp_seq=8 Destination Host Unreachable
 2. Verify that NEM 10 has not received any pathloss events using *emanesh*
 
   ```
-[meo@host ~]$ emanesh node-10 get table '*' phy  EventReceptionTable
+[meo@host ~]$ emanesh node-10 get table nems phy  EventReceptionTable
 nem 10  phy EventReceptionTable
 | Event | Total Rx |
 | 100   | 900      |
@@ -425,6 +425,7 @@ nem 10  phy EventReceptionTable
   | 101      | Pathloss   |
   | 102      | Antenna Profile |
   | 103      | Comm Effect|
+  | 105      | TDMA Schedule |
 
   So NEM 10 has only seen location events.
 
