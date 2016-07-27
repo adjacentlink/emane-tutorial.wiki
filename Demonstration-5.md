@@ -10,7 +10,7 @@ Background information for this demonstration includes:
  * [IEEE 802.11abg Packet Completion Rate](https://github.com/adjacentlink/emane/wiki/IEEE-802.11abg-Model#packet-completion-rate)
 
 
-## Activity 1 - Inference sources 
+## Activity 1 - Interference sources 
 
 This activity will create a two node IEEE 802.11abg network (NEM 1 and NEM 2) and a two node RF Pipe network (NEM 3 and NEM 4). Since all the NEMs will be transmitting at 2.347GHz, RF Pipe network communications will interfere with (jam) the communications of the IEEE 802.11abg network.
 
