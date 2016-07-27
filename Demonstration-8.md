@@ -219,7 +219,146 @@ nem 1   mac RxSlotStatusTable
 nem 1   phy  numTimeSyncThresholdRewrite = 12
 ```
 
-10. Once you are finished, stop the demonstration with demo-stop.
+10. We're finished but leave the demonstration running for the next activity.
+
+   ```
+[me@host 8]$ sudo ./demo-stop
+```
+
+
+## Activity 2 - Schedule Games
+
+This activity will demonstrate how easy it is to knock a node out of the network by sending an incomplete schedule. Let's try to change the schedule so that NEM 3 will transmit on 2GHz.
+
+1. Take a look at our first attempt of changing NEM 3's tx slot frequency:
+
+  ```xml
+<emane-tdma-schedule >
+  <structure frames="1" slots="10" slotoverhead="0" slotduration="1500" bandwidth="1M"/>
+  <multiframe frequency="2.4G" power="0" class="0" datarate="100M">
+    <frame index="0">
+      <slot index="0" nodes="1"/>
+      <slot index="1" nodes="2"/>
+      <slot index="2" nodes="3">
+        <tx frequency='2G'/>
+      </slot>
+      <slot index="3" nodes="4"/>
+      <slot index="4" nodes="5"/>
+      <slot index="5" nodes="6"/>
+      <slot index="6" nodes="7"/>
+      <slot index="7" nodes="8"/>
+      <slot index="8" nodes="9"/>
+      <slot index="9" nodes="10"/>
+    </frame>
+  </multiframe>
+</emane-tdma-schedule>
+```
+
+2. Send in the new schedule
+
+  ```
+[me@host 8]$ emaneevent-tdmaschedule -i emanenode0  schedule-tx_3.xml
+````
+
+3. Take a look at the OLSR topology viewer. Everything is good, right?
+
+  [[images/demonstration8-linkview1.png]]
+
+  What happened? Those solid to dashed links coming from *node-3* indicate one-way links. So *node-3* can hear other nodes but no one can hear *node-3*. Eventually olsrd will time those links completely out.
+
+  Let's take a look at *node-3*'s schedule.
+
+  ```
+[me@host 8]$ emanesh node-3 get table nems mac scheduler.ScheduleInfoTable
+nem 3   mac scheduler.ScheduleInfoTable
+| Index | Frame | Slot | Type | Frequency  | Data Rate | Power | Class | Destination |
+| 0     | 0     | 0    | RX   | 2400000000 |           |       |       |             |
+| 1     | 0     | 1    | RX   | 2400000000 |           |       |       |             |
+| 2     | 0     | 2    | TX   | 2000000000 | 100000000 | 0.0   | 0     | 0           |
+| 3     | 0     | 3    | RX   | 2400000000 |           |       |       |             |
+| 4     | 0     | 4    | RX   | 2400000000 |           |       |       |             |
+| 5     | 0     | 5    | RX   | 2400000000 |           |       |       |             |
+| 6     | 0     | 6    | RX   | 2400000000 |           |       |       |             |
+| 7     | 0     | 7    | RX   | 2400000000 |           |       |       |             |
+| 8     | 0     | 8    | RX   | 2400000000 |           |       |       |             |
+| 9     | 0     | 9    | RX   | 2400000000 |           |       |       |             |
+```
+
+  Ok, that looks good. So why is *node-1* not receiving. Let's take a look at his *BroadcastPacketDropTable0*.
+
+  ```
+[me@host 8]$ emanesh node-1 get table nems phy BroadcastPacketDropTable0
+nem 1   phy BroadcastPacketDropTable0
+| NEM | Out-of-Band | Rx Sensitivity | Propagation Model | Gain Location | Gain Horizon | Gain Profile | Not FOI | Spectrum Clamp |
+| 2   | 0           | 0              | 20                | 0             | 0            | 0            | 0       | 0              |
+| 3   | 0           | 0              | 20                | 0             | 0            | 0            | 355     | 0              |
+| 4   | 0           | 0              | 20                | 0             | 0            | 0            | 0       | 0              |
+| 5   | 0           | 0              | 20                | 0             | 0            | 0            | 0       | 0              |
+| 6   | 0           | 0              | 21                | 0             | 0            | 0            | 0       | 0              |
+| 7   | 0           | 701            | 20                | 0             | 0            | 0            | 0       | 0              |
+| 8   | 0           | 695            | 21                | 0             | 0            | 0            | 0       | 0              |
+| 9   | 0           | 705            | 20                | 0             | 0            | 0            | 0       | 0              |
+| 10  | 0           | 705            | 20                | 0             | 0            | 0            | 0       | 0              |
+```
+
+  You see the *Not FOI* counts? That means *node-1* is receiving over-the-air frames on a frequency that it was not set to receive on.
+
+  Take a look at the schedule from *node-1*'s perspective.
+
+  ```
+[me@host 8]$ emanesh node-1 get table nems mac scheduler.ScheduleInfoTable
+nem 1   mac scheduler.ScheduleInfoTable
+| Index | Frame | Slot | Type | Frequency  | Data Rate | Power | Class | Destination |
+| 0     | 0     | 0    | TX   | 2400000000 | 100000000 | 0.0   | 0     | 0           |
+| 1     | 0     | 1    | RX   | 2400000000 |           |       |       |             |
+| 2     | 0     | 2    | RX   | 2400000000 |           |       |       |             |
+| 3     | 0     | 3    | RX   | 2400000000 |           |       |       |             |
+| 4     | 0     | 4    | RX   | 2400000000 |           |       |       |             |
+| 5     | 0     | 5    | RX   | 2400000000 |           |       |       |             |
+| 6     | 0     | 6    | RX   | 2400000000 |           |       |       |             |
+| 7     | 0     | 7    | RX   | 2400000000 |           |       |       |             |
+| 8     | 0     | 8    | RX   | 2400000000 |           |       |       |             |
+| 9     | 0     | 9    | RX   | 2400000000 |           |       |       |             |
+``` 
+
+  Something was wrong with the modified schedule we sent. We forgot to tell the other NEMs to listen on 2GHz.
+
+4. Take a look at the new "new" schedule: *schedule-tx_3_with_rx.xml*.
+
+  ```xml
+<emane-tdma-schedule >
+  <structure frames="1" slots="10" slotoverhead="0" slotduration="1500" bandwidth="1M"/>
+  <multiframe frequency="2.4G" power="0" class="0" datarate="100M">
+    <frame index="0">
+      <slot index="0" nodes="1"/>
+      <slot index="1" nodes="2"/>
+      <slot index="2" nodes="3">
+        <tx frequency='2G'/>
+      </slot>
+      <slot index="2" nodes="1:2,4:10">
+        <rx frequency='2G'/>
+      </slot>
+      <slot index="3" nodes="4"/>
+      <slot index="4" nodes="5"/>
+      <slot index="5" nodes="6"/>
+      <slot index="6" nodes="7"/>
+      <slot index="7" nodes="8"/>
+      <slot index="8" nodes="9"/>
+      <slot index="9" nodes="10"/>
+    </frame>
+  </multiframe>
+</emane-tdma-schedule>
+```
+
+  The part that was missing told the other NEMs that slot 2 was a receive on 2Ghz.
+
+  Let's send that schedule in and see what happens.
+
+  ```
+[me@host 8]$ emaneevent-tdmaschedule -i emanenode0  schedule-tx_3_with_rx.xml
+```
+
+10. Once you see *node-3* join back in, stop the demonstration with demo-stop.
 
    ```
 [me@host 8]$ sudo ./demo-stop
