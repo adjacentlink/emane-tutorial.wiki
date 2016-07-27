@@ -324,7 +324,7 @@ nem 6   mac(rfpipemaclayer) phy(emanephy)
 nem 7   mac(rfpipemaclayer) phy(emanephy)
 nem 8   mac(rfpipemaclayer) phy(emanephy)
 nem 9   mac(rfpipemaclayer) phy(emanephy)
-[emanesh (localhost:47000)] ## get config * mac delay
+[emanesh (localhost:47000)] ## get config nems mac delay
 nem 1   mac  delay = 0.0
 nem 2   mac  delay = 0.0
 nem 3   mac  delay = 0.0
@@ -334,7 +334,7 @@ nem 6   mac  delay = 0.0
 nem 7   mac  delay = 0.10000000149
 nem 8   mac  delay = 0.10000000149
 nem 9   mac  delay = 0.10000000149
-[emanesh (localhost:47000)] ## get config * phy frequency frequencyofinterest
+[emanesh (localhost:47000)] ## get config nems phy frequency frequencyofinterest
 nem 1   phy  frequency = 2347000000
 nem 1   phy  frequencyofinterest = 2347000000
 nem 2   phy  frequency = 2347000000
