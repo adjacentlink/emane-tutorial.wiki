@@ -247,7 +247,7 @@ UDP buffer size:  208 KByte (default)
   Network 1, the non flow control network, lost ~73% of the offered load.  We can verify this using *emanesh* to view the *UnicastPacketDropTable0* for *node-1*.  Since flow control was not enabled, there was no way to hold back sending applications. Application socket send calls never block because their associated socket queues never backup.
 
   ```
-[me@host 4]$ emanesh node-1 get table '*' mac UnicastPacketDropTable0
+[me@host 4]$ emanesh node-1 get table nems mac UnicastPacketDropTable0
 nem 1   mac UnicastPacketDropTable0
 | NEM | SINR | Reg Id | Dst MAC | Queue Overflow | Bad Control | Bad Spectrum Query | Flow Control | Duplicate | Rx During Tx | Hidden Busy |
 | 2   | 0    | 0      | 0       | 3573           | 0           | 0                  | 0            | 0         | 0            | 0           |
@@ -256,7 +256,7 @@ nem 1   mac UnicastPacketDropTable0
  Network 2, the flow control network, lost virtually none of the offered load (0.02%). We can verify this using *emanesh* to view the *UnicastPacketDropTable0* for *node-3*. Having flow control enabled holds back sending applications. When the *vif* runs out of flow control tokens, it stops reading packets from the network device queue. This will eventually lead to application socket buffer backup, which will then cause application socket send calls to block or return *EAGAIN* or *EWOULDBLOCK*.
 
   ```
-[me@host 4]$ emanesh node-3 get table '*' mac UnicastPacketDropTable0
+[me@host 4]$ emanesh node-3 get table nems mac UnicastPacketDropTable0
 nem 3   mac UnicastPacketDropTable0
 | NEM | SINR | Reg Id | Dst MAC | Queue Overflow | Bad Control | Bad Spectrum Query | Flow Control | Duplicate | Rx During Tx | Hidden Busy |
 | 4   | 0    | 0      | 0       | 0              | 0           | 0                  | 1            | 0         | 0            | 0           
