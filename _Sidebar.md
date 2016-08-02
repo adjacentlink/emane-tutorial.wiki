@@ -9,4 +9,5 @@
   * [[6|Demonstration 6]]
   * [[7|Demonstration 7]]
   * [[8|Demonstration 8]]
+* [[OpenTestPoint]]
 * [[Install]]
