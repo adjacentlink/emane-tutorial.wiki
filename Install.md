@@ -1,9 +1,9 @@
 The following instructions are for installing the EMANE tutorial and its package dependencies.
 
-You can also use the latest [EMANE Demo VM](https://adjacentlink.com/training/emane/emanedemo-0.9.x.20151222-1.tar.bz2) to run the EMANE tutorial.  
+You can also use the latest [EMANE Demo VM](https://adjacentlink.com/training/emane/emanedemo-1.0.x.20160804-1.tar.bz2) to run the EMANE tutorial.  
   user: *emane*  
   password: *emanedemo*  
-  sha1sum: *309a7946fc34a7f5b39bea077e96fe6b7b153de2*  
+  sha1sum: *83da9a5d51f7773d0609c42e64332c69f149d7c2*  
 
 ## <a name='Contents'></a>Contents
 * [Fedora 23](#Fedora 23)
