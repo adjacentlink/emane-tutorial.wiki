@@ -5,11 +5,11 @@ You can also use the latest [EMANE Demo VM](https://adjacentlink.com/training/em
   password: *emanedemo*  
   sha1sum: *83da9a5d51f7773d0609c42e64332c69f149d7c2*  
 
-## <a name='Contents'></a>Contents
-* [Fedora 23](#Fedora 23)
-* [Ubuntu 14.04 LTS](#Ubuntu 14.04 LTS)
+## Contents
+* [Fedora 23](#fedora-23)
+* [Ubuntu 14.04 LTS](#ubuntu-1404-lts)
 
-## <a name='Fedora 23'></a>Fedora 23
+## Fedora 23
 
 1. Install EMANE from pre-built packages following these [instructions](https://github.com/adjacentlink/emane/wiki/Install#fedora-23-x86_64) or build from source following these [instructions](https://github.com/adjacentlink/emane/wiki/Build).
 
@@ -67,7 +67,7 @@ iperf multitail openssh-server tkinter python-pmw python-lxml
 10.100.0.10 radio-10
 ```
 
-## <a name='Ubuntu 14.04 LTS'></a>Ubuntu 14.04 LTS
+## Ubuntu 14.04 LTS
 
 1. Install EMANE from pre-built packages following these [instructions](https://github.com/adjacentlink/emane/wiki/Install#ubuntu-1404-lts-amd64) or build from source following these [instructions](https://github.com/adjacentlink/emane/wiki/Build).
 
