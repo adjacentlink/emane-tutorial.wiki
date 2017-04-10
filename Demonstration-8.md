@@ -13,13 +13,13 @@ Background information for this demonstration includes:
 
 This activity will demonstrate a TDMA Event Schedule emulation running a simple round-robin schedule.
 
-1. Change directory into the Demonstration 8 directory  
+1. Change directory into the Demonstration 8 directory
 
     ```
     [me@host emane-tutorial]$ cd 8
     ```
 
-2. For this demonstration we will be instantiating 10 TDMA NEMs. Let's take a look at the referenced NEM definition file *tdmanem.xml*.  
+2. For this demonstration we will be instantiating 10 TDMA NEMs. Let's take a look at the referenced NEM definition file *tdmanem.xml*.
 
     ```xml
     <!DOCTYPE nem SYSTEM "file:///usr/share/emane/dtd/nem.dtd">
@@ -36,10 +36,12 @@ This activity will demonstrate a TDMA Event Schedule emulation running a simple 
         <param name="subid"                    value="7"/>
       </phy>
     </nem>
-    ```  
+    ```
 
-    This NEM configuration resembles those we have seen so far in the tutorial. It is good to take note that the *propagationmodel* is set to *precomputed*, so we know pathloss events are required for the emulation.  
-Let's look at the radio model configuration in *tdmaradiomodel.xml*.  
+    This NEM configuration resembles those we have seen so far in the tutorial. It is good to take note that the *propagationmodel* is set to *precomputed*, so we know pathloss events are required for the emulation.
+
+    Let's look at the radio model configuration in *tdmaradiomodel.xml*.
+
 
     ```xml
     <!DOCTYPE mac SYSTEM "file:///usr/share/emane/dtd/mac.dtd">
@@ -56,17 +58,17 @@ Let's look at the radio model configuration in *tdmaradiomodel.xml*.
         <param name="pcrcurveuri"
               value='file:///usr/share/emane/xml/models/mac/tdmaeventscheduler/tdmabasemodelpcr.xml'/>
      </mac>
-     ```  
+     ```
 
-     The TDMA model has a lot of capability but unlike the other models we have seen, this model gets a bulk of its configuration from TDMA Scheduler events. Before we talk about those, let's look at the available configuration parameters.  
+     The TDMA model has a lot of capability but unlike the other models we have seen, this model gets a bulk of its configuration from TDMA Scheduler events. Before we talk about those, let's look at the available configuration parameters.
 
-    For the TDMA radio model the most commonly used configuration parameters are:  
+    For the TDMA radio model the most commonly used configuration parameters are:
 
     1. [*queue.aggregationenable*](https://github.com/adjacentlink/emane/wiki/TDMA-Model#queue.aggregationenable)
     2. [*queue.fragmentationenable*](https://github.com/adjacentlink/emane/wiki/TDMA-Model#queue.fragmentationenable)
     3. [*queue.strictdequeueenable*](https://github.com/adjacentlink/emane/wiki/TDMA-Model#queue.strictdequeueenable)
 
-3. A TDMA Schedule event contains an NEM's view of a specified schedule. This view includes the slots that are assigned to an NEM for transmit, receive and idle functions. A *full* schedule contains information about the structure of the schedule:  
+3. A TDMA Schedule event contains an NEM's view of a specified schedule. This view includes the slots that are assigned to an NEM for transmit, receive and idle functions. A *full* schedule contains information about the structure of the schedule:
 
     1. Number of frames in a multiframe
     2. Number of slots in a frame
