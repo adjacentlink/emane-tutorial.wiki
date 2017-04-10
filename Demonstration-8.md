@@ -197,24 +197,15 @@ Let's look at the radio model configuration in *tdmaradiomodel.xml*.
     [me@host 8]$ emanesh node-1 get table nems mac RxSlotStatusTable
     nem 1   mac RxSlotStatusTable
     | Index | Frame | Slot | Valid | Missed | Idle | Tx | Long | .25 | .50 | .75 | 1.0 | 1.25 | 1.50 | 1.75 | >1.75 |
-    | 0     | 0     | 0    | 0     | 0      | 0    | 0  | 2    | 0   | 0   | 0   | 0   | 0    | 0    | 1    | 1     
-    |
-    | 2     | 0     | 2    | 395   | 0      | 0    | 0  | 1    | 302 | 93  | 0   | 0   | 1    | 0    | 0    | 0     
-    |
-    | 3     | 0     | 3    | 392   | 0      | 0    | 0  | 0    | 296 | 96  | 0   | 0   | 0    | 0    | 0    | 0         
-    |
-    | 4     | 0     | 4    | 389   | 0      | 0    | 0  | 1    | 276 | 113 | 0   | 0   | 1    | 0    | 0    | 0     
-    |
-    | 5     | 0     | 5    | 399   | 0      | 0    | 0  | 1    | 321 | 78  | 0   | 0   | 0    | 0    | 1    | 0     
-    |
-    | 6     | 0     | 6    | 69    | 0      | 0    | 0  | 2    | 53  | 16  | 0   | 0   | 0    | 2    | 0    | 0     
-    |
-    | 7     | 0     | 7    | 78    | 3      | 0    | 0  | 0    | 52  | 26  | 0   | 0   | 3    | 0    | 0    | 0     
-    |
-    | 8     | 0     | 8    | 76    | 1      | 0    | 0  | 5    | 52  | 24  | 0   | 0   | 0    | 0    | 1    | 5     
-    |
-    | 9     | 0     | 9    | 71    | 0      | 0    | 0  | 0    | 55  | 16  | 0   | 0   | 0    | 0    | 0    | 0     
-    |
+    | 0     | 0     | 0    | 0     | 0      | 0    | 0  | 2    | 0   | 0   | 0   | 0   | 0    | 0    | 1    | 1     |
+    | 2     | 0     | 2    | 395   | 0      | 0    | 0  | 1    | 302 | 93  | 0   | 0   | 1    | 0    | 0    | 0     |
+    | 3     | 0     | 3    | 392   | 0      | 0    | 0  | 0    | 296 | 96  | 0   | 0   | 0    | 0    | 0    | 0     |
+    | 4     | 0     | 4    | 389   | 0      | 0    | 0  | 1    | 276 | 113 | 0   | 0   | 1    | 0    | 0    | 0     |
+    | 5     | 0     | 5    | 399   | 0      | 0    | 0  | 1    | 321 | 78  | 0   | 0   | 0    | 0    | 1    | 0     |
+    | 6     | 0     | 6    | 69    | 0      | 0    | 0  | 2    | 53  | 16  | 0   | 0   | 0    | 2    | 0    | 0     |
+    | 7     | 0     | 7    | 78    | 3      | 0    | 0  | 0    | 52  | 26  | 0   | 0   | 3    | 0    | 0    | 0     |
+    | 8     | 0     | 8    | 76    | 1      | 0    | 0  | 5    | 52  | 24  | 0   | 0   | 0    | 0    | 1    | 5     |
+    | 9     | 0     | 9    | 71    | 0      | 0    | 0  | 0    | 55  | 16  | 0   | 0   | 0    | 0    | 0    | 0     |
     ```
 
     The emulator physical layer will sometimes overwrite the start-of-transmission time of a received over-the-air frame based on its configured [timesyncthreshold](https://github.com/adjacentlink/emane/wiki/Physical-Layer-Model#timesyncthreshold).
@@ -297,8 +288,8 @@ This activity will demonstrate how easy it is to knock a node out of the network
     [me@host 8]$ emanesh node-1 get table nems phy BroadcastPacketDropTable0
     nem 1   phy BroadcastPacketDropTable0
     | NEM | Out-of-Band | Rx Sensitivity | Propagation Model | Gain Location | Gain Horizon | Gain Profile | Not FOI | Spectrum Clamp |
-    | 2   | 0           | 0              | 20                | 0             | 0            | 0            | 0               | 0              |
-    | 3   | 0           | 0              | 20                | 0             | 0            | 0            | 355         | 0              |
+    | 2   | 0           | 0              | 20                | 0             | 0            | 0            | 0       | 0              |
+    | 3   | 0           | 0              | 20                | 0             | 0            | 0            | 355     | 0              |
     | 4   | 0           | 0              | 20                | 0             | 0            | 0            | 0       | 0              |
     | 5   | 0           | 0              | 20                | 0             | 0            | 0            | 0       | 0              |
     | 6   | 0           | 0              | 21                | 0             | 0            | 0            | 0       | 0              |
