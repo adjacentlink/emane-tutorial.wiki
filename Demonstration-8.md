@@ -321,7 +321,7 @@ This activity will demonstrate how easy it is to knock a node out of the network
     | 9     | 0     | 9    | RX   | 2400000000 |           |       |       |             |
     ``` 
 
-  Something was wrong with the modified schedule we sent. We forgot to tell the other NEMs to listen on 2GHz.
+    Something was wrong with the modified schedule we sent. We forgot to tell the other NEMs to listen on 2GHz.
 
 4. Take a look at the new "new" schedule: *schedule-tx_3_with_rx.xml*.
 
@@ -358,7 +358,7 @@ This activity will demonstrate how easy it is to knock a node out of the network
     [me@host 8]$ emaneevent-tdmaschedule -i emanenode0  schedule-tx_3_with_rx.xml
     ```
 
-10. Once you see *node-3* join back in, stop the demonstration with demo-stop.
+5. Once you see *node-3* join back in, stop the demonstration with demo-stop.
 
     ```
     [me@host 8]$ sudo ./demo-stop
