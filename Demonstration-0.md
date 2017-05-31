@@ -212,7 +212,7 @@ Lets start up our first demonstration, Demonstration 0.
     By now you should recognize the EMANE application configuration pattern.  The top level configuration parameters are for the application - in this case *emaneeventd*.
 
     1. [eventservicegroup](https://github.com/adjacentlink/emane/wiki/Configuring-the-Event-Daemon#eventservicegroup)
-    2. [eeventservicedevice](https://github.com/adjacentlink/emane/wiki/Configuring-the-Event-Daemon#eventservicedevice)
+    2. [eventservicedevice](https://github.com/adjacentlink/emane/wiki/Configuring-the-Event-Daemon#eventservicedevice)
 
     And the remaining elements specify the plugins to load and how they should be configured.
 
