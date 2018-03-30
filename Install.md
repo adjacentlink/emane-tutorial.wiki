@@ -1,21 +1,12 @@
 The following instructions are for installing the EMANE tutorial and its package dependencies.
 
 ## Contents
-* [Demonstration VM](#demonstration-vm)
-* [Fedora 23](#fedora-23)
-* [Ubuntu 14.04 LTS](#ubuntu-1404-lts)
+* [RHEL/CentOS/Fedora](#rhelcentosfedora)
+* [Ubuntu 14.04/16.04 LTS](#ubuntu-14041604-lts)
 
-## Demonstration VM
+## RHEL/CentOS/Fedora
 
-You can also use the latest VirtualBox [EMANE Demo VM](https://adjacentlink.com/training/emane/emanedemo-1.0.x.20170529-1.tar.bz2) to run the EMANE tutorial.  
-  user: *emane*  
-  password: *emanedemo*  
-  sha1sum: *d0d8a1d0ea4d35e0c1ef4c60b2a331e882862aa1*  
-
-
-## Fedora 23
-
-1. Install EMANE from pre-built packages following these [instructions](https://github.com/adjacentlink/emane/wiki/Install#fedora-23-x86_64) or build from source following these [instructions](https://github.com/adjacentlink/emane/wiki/Build).
+1. Install EMANE from pre-built packages following these [instructions](https://github.com/adjacentlink/emane/wiki/Install) or build from source following these [instructions](https://github.com/adjacentlink/emane/wiki/Build).
 
 2. Install tutorial dependencies:
 
@@ -71,9 +62,9 @@ You can also use the latest VirtualBox [EMANE Demo VM](https://adjacentlink.com/
     10.100.0.10 radio-10
     ```
 
-## Ubuntu 14.04 LTS
+## Ubuntu 14.04/16.04 LTS
 
-1. Install EMANE from pre-built packages following these [instructions](https://github.com/adjacentlink/emane/wiki/Install#ubuntu-1404-lts-amd64) or build from source following these [instructions](https://github.com/adjacentlink/emane/wiki/Build).
+1. Install EMANE from pre-built packages following these [instructions](https://github.com/adjacentlink/emane/wiki/Install) or build from source following these [instructions](https://github.com/adjacentlink/emane/wiki/Build).
 
 2. Install tutorial dependencies:
 
