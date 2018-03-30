@@ -9,4 +9,5 @@
   * [[7|Demonstration 7]]
   * [[8|Demonstration 8]]
 * [[OpenTestPoint]]
+* [[Tutorial VM]]
 * [[Install]]
