@@ -2,13 +2,15 @@ The *emane-tutorial* is a guided walk through deploying a series of emulation co
 
 In order to run the demonstration examples you will need the following applications installed:
 * [gpsd, gpsd-clients](http://www.catb.org/gpsd)
-* [olsrd](http://www.olsr.org)
+* [olsrd](https://github.com/OLSR/olsrd)
 * [iperf](http://sourceforge.net/projects/iperf)
 * [mgen](http://www.nrl.navy.mil/itd/ncs/products/mgen)
 * [pynodestatviz](https://github.com/adjacentlink/pynodestatviz)
 * [opentestpoint](https://github.com/adjacentlink/opentestpoint), [opentestpoint-probe-emane](https://github.com/adjacentlink/opentestpoint-probe-emane)
 
-The EMANE tutorial has been tested on Fedora 23, CentOS 7 and Ubuntu 14.04 LTS. See the [[Install]] page for installation instructions.
+*Looking for an easy way to get started? Try the [[Tutorial VM]].*
+
+The EMANE tutorial has been tested on Fedora 26, Fedora 27, CentOS 7, and Ubuntu 14.04 LTS. See the [[Install]] page for installation instructions.
 
 ## Contents
  - [Demonstrations](#demonstrations)
