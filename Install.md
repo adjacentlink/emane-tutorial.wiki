@@ -2,7 +2,7 @@ The following instructions are for installing the EMANE tutorial and its package
 
 ## Contents
 * [RHEL/CentOS/Fedora](#rhelcentosfedora)
-* [Ubuntu 14.04/16.04 LTS](#ubuntu-14041604-lts)
+* [Ubuntu 16.04/18.04 LTS](#ubuntu-16041804-lts)
 
 ## RHEL/CentOS/Fedora
 
@@ -20,7 +20,7 @@ The following instructions are for installing the EMANE tutorial and its package
     ```
     # git clone https://github.com/adjacentlink/pynodestatviz
     # cd pynodestatviz
-    # make rpm
+    # ./autogen.sh && ./configure && make rpm
     # sudo yum install dist/pynodestatviz-*noarch.rpm
     ```
 
@@ -62,7 +62,7 @@ The following instructions are for installing the EMANE tutorial and its package
     10.100.0.10 radio-10
     ```
 
-## Ubuntu 14.04/16.04 LTS
+## Ubuntu 16.04/18.04 LTS
 
 1. Install EMANE from pre-built packages following these [instructions](https://github.com/adjacentlink/emane/wiki/Install) or build from source following these [instructions](https://github.com/adjacentlink/emane/wiki/Build).
 
@@ -79,7 +79,7 @@ The following instructions are for installing the EMANE tutorial and its package
     ```
     # git clone https://github.com/adjacentlink/pynodestatviz
     # cd pynodestatviz
-    # make deb
+    # ./autogen.sh && ./configure && make deb
     # sudo dpkg -i deb_dist/pynodestatviz*.deb
     ```
 
