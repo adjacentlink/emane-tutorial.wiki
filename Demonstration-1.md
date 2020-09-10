@@ -262,10 +262,10 @@ This activity will introduce the precomputed physical layer propagation model an
 
 This activity will introduce the Emulation Event Log (*EEL*) Event Generator and the EEL scenario file format.
 
-1. Remove the *NO-host-eventservice* file and re-start the demonstration
+1. Remove the *NO-host-emaneeventservice* file and re-start the demonstration
 
     ```
-    [me@host 1]$ rm -f NO-host-eventservice
+    [me@host 1]$ rm -f NO-host-emaneeventservice
     [me@host 1]$ sudo ./demo-start
     ```
 
